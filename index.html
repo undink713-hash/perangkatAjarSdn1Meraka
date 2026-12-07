@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Perangkat Pembelajaran - SD Negeri 1 Meraka</title>
+  <style>
+    :root { --primary: #1e3a8a; --primary-light: #eff6ff; --accent: #16a34a; --accent-hover: #15803d; --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; --muted: #64748b; --border: #cbd5e1; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5;  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), }
+    header { background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('foto-sekolah.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #eff6ff;
+      padding: 60px 40px;; }
+    
+    .header-wrap { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .header-wrap h1 { font-size: 1.35rem; margin-bottom: 0.25rem; }
+    .header-wrap p { font-size: 0.88rem; opacity: 0.92; }
+    .badge-npsn { background: rgba(255,255,255,0.2); padding: 0.45rem 0.85rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; }
+    .container { max-width: 1100px; margin: 1.25rem auto; padding: 0 1rem 2rem; }
+    .card { background: var(--card); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.1rem; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .step-title { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
+    .step-num { background: var(--primary); color: #fff; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+    .filter-section { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 0.9rem; }
+    .filter-section strong { min-width: 135px; font-size: 0.92rem; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pill { border: 1px solid var(--border); background: #fff; padding: 0.45rem 0.95rem; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem; color: var(--text); transition: 0.15s; }
+    .pill:hover { border-color: var(--primary); background: var(--primary-light); }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .absen-card { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .absen-info h3 { font-size: 0.98rem; color: #92400e; margin-bottom: 0.15rem; }
+    .absen-info p { font-size: 0.85rem; color: #b45309; }
+    .btn-absen { background: #d97706; color: #fff; text-decoration: none; padding: 0.65rem 1.2rem; border-radius: 8px; font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.45rem; }
+    .btn-absen:hover { background: #b45309; }
+    .btn-absen.disabled { background: #94a3b8; pointer-events: none; }
+    .mapel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; }
+    .mapel-btn { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 0.9rem; cursor: pointer; transition: 0.15s; }
+    .mapel-btn:hover { border-color: #3b82f6; transform: translateY(-1px); }
+    .mapel-btn.active { border-color: var(--primary); background: var(--primary-light); }
+    .mapel-btn h3 { font-size: 0.96rem; color: var(--primary); margin-bottom: 0.25rem; }
+    .mapel-btn span { font-size: 0.8rem; color: var(--muted); display: block; }
+    .doc-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.1rem; }
+    .tab-btn { border: 1px solid var(--border); background: #f8fafc; padding: 0.5rem 0.9rem; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #334155; }
+    .tab-btn:hover { background: #e2e8f0; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .gdrive-box { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; padding: 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .gdrive-box.empty { background: #f8fafc; border-color: #cbd5e1; }
+    .gdrive-info h4 { font-size: 1.05rem; color: #166534; margin-bottom: 0.2rem; }
+    .gdrive-box.empty .gdrive-info h4 { color: #334155; }
+    .gdrive-info p { font-size: 0.88rem; color: #15803d; }
+    .gdrive-box.empty .gdrive-info p { color: #64748b; }
+    .btn-gdrive { background: var(--accent); color: #fff; text-decoration: none; padding: 0.75rem 1.4rem; border-radius: 8px; font-weight: 700; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .btn-gdrive:hover { background: var(--accent-hover); }
+    .btn-gdrive.disabled { background: #94a3b8; pointer-events: none; }
+    footer { text-align: center; font-size: 0.82rem; color: var(--muted); margin-top: 1.5rem; }
+ 
+    /* ================= HALAMAN KUNCI / OTORITAS ADMIN ================= */
+#authOverlay {
+  position: fixed;
+  inset: 0;
+  /* Latar belakang pakai foto sekolah Anda dengan lapisan gelap biru elegan */
+  background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(30, 58, 138, 0.85)), url('foto-sekolah.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+}
+.auth-box {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35);
+}
+.auth-box h2 { color: var(--primary); margin-bottom: 0.5rem; font-size: 1.35rem; }
+.auth-box p { color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem; }
+.auth-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+  text-align: center;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+.auth-input:focus { outline: none; border-color: var(--primary); }
+.auth-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.auth-btn:hover { opacity: 0.92; }
+.auth-error { color: #dc2626; font-size: 0.85rem; margin-top: 0.75rem; display: none; }
+.wa-request {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Sembunyikan portal utama sebelum kode akses dimasukkan */
+#mainPortal { display: none; }
+.password-wrapper {
+  position: relative;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+.password-wrapper .auth-input {
+  margin-bottom: 0;
+  padding-right: 2.75rem; /* Memberi ruang untuk ikon mata di kanan */
+}
+.toggle-eye {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.15rem;
+  color: #64748b;
+  padding: 4px;
+  line-height: 1;
+}
+.toggle-eye:hover {
+  color: var(--primary);
+}
+.wa-request-btn {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  color: #16a34a;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.wa-request-btn:hover {
+  opacity: 0.8;
+}
+
+  </style>
+</head>
+<body>
+    <div id="authOverlay">
+    <div class="auth-box">
+      <h2>🔒 Akses Terbatas</h2>
+      <p>Portal Perangkat Pembelajaran<br><strong>SD Negeri 1 Meraka</strong><br>Masukkan Kode Otoritas dari Admin untuk membuka halaman.</p>
+      <div class="password-wrapper">
+  <input type="password" id="kodeAksesInput" class="auth-input" placeholder="Masukkan Kode Akses" onkeypress="if(event.key==='Enter') cekOtoritas()">
+  <button type="button" class="toggle-eye" onclick="togglePassword()" aria-label="Tampilkan Kode">
+    <span id="eyeIcon">👁️</span>
+  </button>
+</div>
+     <button type="button" class="auth-btn" onclick="cekOtoritas()">Buka Portal</button>
+      <div id="authError" class="auth-error">❌ Kode akses salah! Silakan hubungi Admin.</div>
+      
+      <!-- Tombol langsung minta izin ke WhatsApp Anda -->
+   <button type="button" class="wa-request-btn" onclick="hubungiAdminWA()">
+  💬 Minta Kode Otoritas ke Admin (WhatsApp)
+</button>
+
+
+    </div>
+  </div>
+
+  <!-- BUNGKUS SELURUH KONTEN PORTAL ANDA DI DALAM DIV INI -->
+  <div id="mainPortal">
+    <!-- TEMPELKAN KODE <header> ... <footer> ANDA DI SINI -->
+      <header>
+  <div class="header-wrap">
+    <div>
+      <h1>Portal Perangkat Pembelajaran SD Negeri 1 Meraka</h1>
+      <p>Kurikulum Merdeka &bull; Kelas 1–6 &bull; Semester Ganjil &amp; Genap &bull; Semua Mata Pelajaran</p>
+    </div>
+    <div class="badge-npsn">NPSN: 40403080 | Kec. Lambuya, Kab. Konawe</div>
+  </div>
+</header>
+<div class="container">
+  <!-- LANGKAH 1: PILIH KELAS & SEMESTER -->
+  <div class="card">
+    <div class="step-title"><span class="step-num">1</span> Pilih Kelas &amp; Semester</div>
+    <div class="filter-section">
+      <strong>Pilih Kelas:</strong>
+      <div class="pill-group" id="kelasPills"></div>
+    </div>
+    <div class="filter-section" style="margin-bottom:0;">
+      <strong>Pilih Semester:</strong>
+      <div class="pill-group" id="semesterPills">
+        <button type="button" class="pill sem active" onclick="setSemester('Ganjil', this)">Semester 1 (Ganjil)</button>
+        <button type="button" class="pill sem" onclick="setSemester('Genap', this)">Semester 2 (Genap)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KARTU KHUSUS ABSEN MURID (BERDIRI SENDIRI PER KELAS, TIDAK IKUT MAPEL) -->
+  <div class="absen-card">
+    <div class="absen-info">
+      <h3 id="absenTitle">&#128203; Daftar Hadir / Absen Murid Kelas 1</h3>
+      <p>Format absensi kelas tahun ajaran 2026/2027 (SDN 1 MERAKA).</p>
+    </div>
+    <a id="absenLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-absen disabled">
+      &#128229; Link Absen Belum Diisi
+    </a>
+  </div>
+
+  <!-- LANGKAH 2: PILIH MATA PELAJARAN -->
+  <div class="card">
+    <div class="step-title"><span class="step-num">2</span> Pilih Mata Pelajaran</div>
+    <div class="mapel-grid" id="mapelGrid"></div>
+  </div>
+
+  <!-- LANGKAH 3: PILIH JENIS PERANGKAT & UNDUH -->
+  <div class="card">
+    <div class="step-title"><span class="step-num">3</span> Pilih Jenis Perangkat Pembelajaran &amp; Unduh</div>
+    <div class="doc-tabs" id="docTabs"></div>
+
+    <div class="gdrive-box" id="gdriveBox">
+      <div class="gdrive-info">
+        <h4 id="gdriveTitle">Modul Ajar</h4>
+        <p id="gdriveSubtitle">Kelas 1 (Fase A) &bull; Semester Ganjil &bull; IPAS</p>
+      </div>
+      <a id="gdriveLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gdrive">
+        &#128229; Buka &amp; Unduh di Google Drive
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 SD Negeri 1 Meraka &bull; Desa Tanggobu, Kec. Lambuya, Kab. Konawe, Sulawesi Tenggara
+  </footer>
+</div>
+  </div>
+
+
+<script>
+
+ function hubungiAdminWA() {
+  const nomorAdmin = "6282296993148";
+  const pesan = "Assalamualaikum Admin, mohon izin minta kode akses untuk membuka Portal Perangkat Pembelajaran SDN 1 Meraka.";
+  const urlWA = "https://wa.me/" + nomorAdmin + "?text=" + encodeURIComponent(pesan);
+  
+  window.location.href = urlWA;
+}
+
+
+    // PENGATURAN KODE OTORITAS ADMIN (Bisa Anda ubah kapan saja)
+  const KODE_OTORITAS_ADMIN = "MERAKA2026";
+
+  function cekOtoritas() {
+    const input = document.getElementById('kodeAksesInput').value.trim();
+    const errorMsg = document.getElementById('authError');
+
+    if (input === KODE_OTORITAS_ADMIN) {
+      sessionStorage.setItem('akses_sdn1meraka', 'diizinkan');
+      tampilkanPortal();
+    } else {
+      errorMsg.style.display = 'block';
+    }
+  }
+  function togglePassword() {
+  const input = document.getElementById('kodeAksesInput');
+  const icon = document.getElementById('eyeIcon');
+
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.textContent = '🙈'; // Ikon saat kode terlihat
+  } else {
+    input.type = 'password';
+    icon.textContent = '👁️'; // Ikon saat kode tersembunyi
+  }
+}
+
+  function tampilkanPortal() {
+    document.getElementById('authOverlay').style.display = 'none';
+    document.getElementById('mainPortal').style.display = 'block';
+  }
+
+  // Cek otomatis jika teman sudah memasukkan kode di sesi browser yang sama
+  if (sessionStorage.getItem('akses_sdn1meraka') === 'diizinkan') {
+    tampilkanPortal();
+  }
+
+  const daftarMapel = [
+    { id: 'ipas', nama: 'IPAS' },
+    { id: 'mtk', nama: 'Matematika' },
+    { id: 'bindo', nama: 'Bahasa Indonesia' },
+    { id: 'pkn', nama: 'Pendidikan Pancasila (PKn)' },
+    { id: 'seni', nama: 'Seni Rupa' },
+    { id: 'pjok', nama: 'PJOK' },
+    { id: 'agama', nama: 'Pendidikan Agama' },
+    { id: 'bing', nama: 'Bahasa Inggris' },
+    { id: 'mulok', nama: 'Mulok Bahasa Tolaki' }
+  ];
+
+  const jenisDokumen = [
+    { id: 'modul', label: 'Modul Ajar' },
+    { id: 'cp', label: 'Capaian Pembelajaran (CP)' },
+    { id: 'atp', label: 'ATP' },
+    { id: 'prota', label: 'Prota' },
+    { id: 'promes', label: 'Promes' },
+    { id: 'kktp', label: 'KKTP' },
+    { id: 'kisikisi', label: 'Kisi-Kisi' },
+    { id: 'lkpd', label: 'LKPD Murid' },
+    { id: 'formatif', label: 'Asesmen Formatif' },
+    { id: 'sumatif', label: 'Asesmen Sumatif' }
+  ];
+
+  // =========================================================================
+  // PENGATURAN LINK GOOGLE DRIVE ANDA
+  // =========================================================================
+  const linkGoogleDrive = {
+    // 1. Link Absen Murid per Kelas (Berdiri sendiri, tidak ikut mata pelajaran)
+    absenPerKelas: {
+      1: 'https://docs.google.com/spreadsheets/d/14FSHNIocD2vgSXeTkuMNa_1uo1QVWbc7/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true', // Tempel link Absen Kelas 1 di sini
+      2: 'https://docs.google.com/spreadsheets/d/14FSHNIocD2vgSXeTkuMNa_1uo1QVWbc7/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true', // Tempel link Absen Kelas 2 di sini
+      3: 'https://docs.google.com/spreadsheets/d/14FSHNIocD2vgSXeTkuMNa_1uo1QVWbc7/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true', // Tempel link Absen Kelas 3 di sini
+      4: 'https://docs.google.com/spreadsheets/d/14FSHNIocD2vgSXeTkuMNa_1uo1QVWbc7/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true', // Tempel link Absen Kelas 4 di sini
+      5: 'https://docs.google.com/spreadsheets/d/14FSHNIocD2vgSXeTkuMNa_1uo1QVWbc7/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true', // Tempel link Absen Kelas 5 di sini
+      6: 'https://docs.google.com/spreadsheets/d/14FSHNIocD2vgSXeTkuMNa_1uo1QVWbc7/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true'  // Tempel link Absen Kelas 6 di sini
+    },
+
+    // 2. Link Cadangan Folder Utama & Per Kelas (Biarkan '' jika tidak dipakai)
+    folderUtama: '',
+    defaultPerKelas: { 1: '', 2: '', 3: '', 4: '', 5: '', 6: '' },
+
+    // 3. Link Spesifik per Kelas -> Mapel -> Jenis Dokumen
+    // Anda bisa menimpa bagian spesifik: { ... } ini dengan punya Anda yang lama
+    spesifik: {
+      
+      // ==================== KELAS 1 ====================
+      // --- Semester Ganjil ---
+      '1_Ganjil_ipas_modul': 'https://drive.google.com/drive/folders/1RCo_X5v_yfUVQNC1LL2vqysyKcIa1PAS?usp=sharing',
+      '1_Ganjil_mtk_modul': 'https://drive.google.com/drive/folders/1DQL74xkgW3mNrElmHCLpV8HMht8XuJnc?usp=sharing',
+      '1_Ganjil_bindo_modul': 'https://drive.google.com/drive/folders/1bfqtYGkDmz3YXIvFUEQ1MTnwmZZI3HTI?usp=sharing',
+      '1_Ganjil_pkn_modul': 'https://drive.google.com/drive/folders/1r5qYJZ-2oQwh4fznBPoSRj0fVW9lgzS-?usp=sharing',
+      '1_Ganjil_seni_modul': 'https://drive.google.com/drive/folders/15-Xhdg4SRnO-loY9IuJMoqObDpEeDTP9?usp=sharing',
+      '1_Ganjil_pjok_modul': 'https://drive.google.com/drive/folders/17OeR_xMaeFPwD0MwFWp4ZAF9ksG7l_Dw?usp=sharing',
+      '1_Ganjil_agama_modul': 'https://drive.google.com/drive/folders/1U_LCKIOEdW-eMW-1t9mg8PCzE7y2kXln?usp=sharing',
+      '1_Ganjil_bing_modul': 'https://drive.google.com/drive/folders/1RxbckPvd6PdLF1RCjJE4D4buI5x-OMyL?usp=sharing',
+      '1_Ganjil_mulok_modul': 'https://docs.google.com/document/d/1X8eJDzZjOSnJLCW3t8K4vCF5sV5BF7ik/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      
+      '1_Ganjil_ipas_cp': '',
+      '1_Ganjil_mtk_cp': 'https://docs.google.com/document/d/1xbmuXC0qTPvmZRF-ONLpfFsh__FXpcnM/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bindo_cp': 'https://docs.google.com/document/d/1j3IzivAypJ_13uibgBdw2A0PVURFhlvn/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_pkn_cp': 'https://docs.google.com/document/d/16b7nSy0dAufCb_gezPA-2G4lHcBGt9q6/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_seni_cp': 'https://docs.google.com/document/d/1XAFu3wQzABYNqex4Re_MEAXcUvNSoMdK/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_pjok_cp': 'https://docs.google.com/document/d/1hQWMAKEvFKm6Qo7yq0GoevRjKccYKqNV/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_agama_cp': 'https://docs.google.com/document/d/1fpHTrww10RHRqgREYRo0yZbVcgNTrE8p/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bing_cp': 'https://docs.google.com/document/d/1J70l7eyzE737aXTCRTNvj19l4cO7m0Yu/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_mulok_cp': 'https://docs.google.com/document/d/103efPwzL4zZRe5ys32Rmfl0XneFlz-Uu/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+     
+      '1_Ganjil_ipas_atp': '',
+      '1_Ganjil_mtk_atp': 'https://docs.google.com/document/d/1au-KxvVwhdDx3r1QNrtc-UGtJyQn3Ypp/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bindo_atp': 'https://drive.google.com/file/d/120YxGq_O8cpaK7LBMWmtfEU2G_RP5Bea/view?usp=sharing',
+      '1_Ganjil_pkn_atp': 'https://docs.google.com/document/d/1utf2f6mq315zHoBlu5vs3I3Akjopm4a9/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_seni_atp': 'https://docs.google.com/document/d/1tE4b97A6YIaSRpwScZ3cgbnEDaQboy62/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_pjok_atp': 'https://docs.google.com/document/d/1qxw-dpIk9vz_S_CFI4g30x1rAfnOCBH9/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_agama_atp': 'https://docs.google.com/document/d/1LxG5RgzJ-aEXBtK4TB-1PZRhIaecJAcf/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bing_atp': 'https://docs.google.com/document/d/1yNykc5M_8P31cGc2PM-cUpZu-0TW-QtX/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_mulok_atp': 'https://docs.google.com/document/d/1lxYJgCyDlH2cAapAaygXju5ETqJdL-g6/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+     
+      '1_Ganjil_ipas_prota': '',
+      '1_Ganjil_mtk_prota': 'https://docs.google.com/document/d/12szTCGfezONPS662l-_7ew9ZCU9HigVZ/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bindo_prota': 'https://docs.google.com/document/d/1wzdyhUwymxjoyEuy3FySxuNL_xT6z2WP/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_pkn_prota': 'https://docs.google.com/document/d/13EJTVC6vtBee0IY6CUhU2WffxJlr4D15/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_seni_prota': 'https://docs.google.com/document/d/1vnu8VcNOef3yHfkGnEDVHzcm5jYK37KX/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_pjok_prota': 'https://docs.google.com/document/d/1nOy0n3u4cXK9IbbE_Tl8taHbkEQZQb7P/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_agama_prota': 'https://docs.google.com/document/d/1ZL-0hf6_XxSh1GgKdYOD9Mmz4qU-G5AG/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bing_prota': 'https://docs.google.com/document/d/1xgsJrjglGu9kBFhXNHkGvAkEKEuUGlr9/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_mulok_prota': 'https://docs.google.com/document/d/1QqQJmcFhlvhDcceiWkQLAkxunKzX5ZPm/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+     
+      '1_Ganjil_ipas_promes': '',
+      '1_Ganjil_mtk_promes': 'https://docs.google.com/document/d/15au8UcX5DbtN3-ciwXEK6evR9xnCsN1u/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bindo_promes': 'https://docs.google.com/spreadsheets/d/1puJvxcXnRumk-vH6hepKnqdS4ecGQO3t/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_pkn_promes': 'https://docs.google.com/spreadsheets/d/1Sq1OCjXjGbNHgNWzbHk44lTKV1Hqm33J/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_seni_promes': 'https://docs.google.com/spreadsheets/d/1MC45ihocQnsY8SSwFSkHgVXmbVOikaT7/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_pjok_promes': 'https://docs.google.com/spreadsheets/d/1CEEf5DU_U70AYhT0xIRhOV-RdxKmyblT/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_agama_promes': 'https://docs.google.com/document/d/16ZlNA8flhOh1vtXBIXm87vVuvE03V0LF/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bing_promes': 'https://docs.google.com/spreadsheets/d/1L2osEeEmAO_ddjYaxwZ27kKJyegtnZHG/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_mulok_promes': 'https://docs.google.com/document/d/18iNQRF8t4tyihle89tQDjPy3kFIS8dDg/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+     
+      '1_Ganjil_ipas_kktp': '',
+      '1_Ganjil_mtk_kktp': 'https://docs.google.com/document/d/1riTseieVeLI4S404lsOW15nIwpkSOC67/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bindo_kktp': 'https://docs.google.com/document/d/1LH1cs2Bk0fD-bqJ1nHxaFfvupu525amx/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_pkn_kktp': 'https://docs.google.com/document/d/1psxugJlTTkmZ1yORB7RM2bwQR-DA7cgx/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_seni_kktp': 'https://docs.google.com/document/d/19GBri6IHYV_FpuiM3X6y5jKx5v0uRQAB/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_pjok_kktp': 'https://docs.google.com/document/d/1a0OM7tsSdhL-iazaI9XxGImeWa0pSYR3/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_agama_kktp': 'https://docs.google.com/document/d/1CTw-7JoaPA7A7pxf3i72EwVoZXpjM7kG/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bing_kktp': 'https://docs.google.com/document/d/1DCQbcV-la0_bG_Clj7nkZTNsyEPAK1D1/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_mulok_kktp': 'https://docs.google.com/document/d/1_vSMU09kdx14RCxkxCzgTa8CIdLfsPTV/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      
+      
+      '1_Ganjil_ipas_kisikisi': '',
+      '1_Ganjil_mtk_kisikisi': 'https://docs.google.com/document/d/1Q2xGh_HdPvyhM-7bX8zna_jSTL0s-_Ae/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bindo_kisikisi': 'https://docs.google.com/document/d/1spc9T5mDISFOZWE6J6qqsHmFr1hWb6yN/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_pkn_kisikisi': 'https://docs.google.com/document/d/1P5iAu2b80EU9rpsPMdHXpRlzuViI995c/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_seni_kisikisi': 'https://docs.google.com/document/d/1UOmlHMnvMgcmoM1jw82sH35XH42h24mv/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_pjok_kisikisi': 'https://docs.google.com/document/d/1HxBnEMs3GAo8dO2yeLvXk-4MB-3Zd9EL/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_agama_kisikisi': 'https://docs.google.com/document/d/1lcaZr73juQMO0kM73yiXcVA8BQeWbg4A/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bing_kisikisi': 'https://docs.google.com/document/d/1x0Nua4qN_E5m-ShWHeg8k31aezmagrSz/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_mulok_kisikisi': 'https://docs.google.com/document/d/1AHryMsuk2fF0hJDr0RDZyCpBVJydS9O2/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      
+      '1_Ganjil_ipas_lkpd': '',
+      '1_Ganjil_mtk_lkpd': '',
+      '1_Ganjil_bindo_lkpd': '',
+      '1_Ganjil_pkn_lkpd': '',
+      '1_Ganjil_seni_lkpd': '',
+      '1_Ganjil_pjok_lkpd': '',
+      '1_Ganjil_agama_lkpd': '',
+      '1_Ganjil_bing_lkpd': '',
+      '1_Ganjil_mulok_lkpd': '',
+
+      '1_Ganjil_ipas_formatif': '',
+      '1_Ganjil_mtk_formatif': 'https://docs.google.com/document/d/1xKN_Ws6HOn4EfNxfhjJEkYliPDc--nnC/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bindo_formatif': '',
+      '1_Ganjil_pkn_formatif': '',
+      '1_Ganjil_seni_formatif': '',
+      '1_Ganjil_pjok_formatif': '',
+      '1_Ganjil_agama_formatif': '',
+      '1_Ganjil_bing_formatif': '',
+      '1_Ganjil_mulok_formatif': 'https://docs.google.com/document/d/1RNSe1Hs-su3eJWFJtEI8-hvDxzJDZOjG/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      '1_Ganjil_ipas_sumatif': '',
+      '1_Ganjil_mtk_sumatif': 'https://docs.google.com/document/d/1VfCWettBCxVKpUG6bYU1ppAnA9a1CT7Q/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bindo_sumatif': 'https://docs.google.com/document/d/1l5JxRflsspApRxdLwbpY7Gnok8z58dV1/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_pkn_sumatif': 'https://docs.google.com/document/d/1ITqLGgts5YzZS6XD0Y82ntBjpEBErZ_g/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_seni_sumatif': 'https://docs.google.com/document/d/1gWCLj31RU2DY5ELjoUqhbHei57FsC5rA/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_pjok_sumatif': 'https://docs.google.com/document/d/1GI4CoX6iyMZugZUp73zP0-ks6hfP62t-/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_agama_sumatif': 'https://docs.google.com/document/d/17WPu9RiuMOWJ84Kmhro9aOm02nEq5tQG/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bing_sumatif': 'https://docs.google.com/document/d/1MdR06jalUATQKpfsI08gv2s-oAda0FUf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_mulok_sumatif': 'https://docs.google.com/document/d/1drdbeCE0vM_zamIpbWCedCotYhJiu9qu/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      // --- Semester Genap ---
+      '1_Genap_ipas_modul': '',
+      '1_Genap_mtk_modul': 'https://drive.google.com/drive/folders/1F2Pi5QnAbBSS5TWr_CoOCixbNSVEFHhB?usp=sharing',
+      '1_Genap_bindo_modul': 'https://drive.google.com/drive/folders/1BA80KqobT3KPK46D7j6dvs0IkcPyv0rL?usp=sharing',
+      '1_Genap_pkn_modul': 'https://drive.google.com/drive/folders/10X2u7R1u56nO5a2DWgxLSmQPVKt7lwUf?usp=sharing',
+      '1_Genap_seni_modul': 'https://drive.google.com/drive/folders/13zPPebTVYhWucBxP9R3NnXDDOHIUIMdq?usp=sharing',
+      '1_Genap_pjok_modul': 'https://drive.google.com/drive/folders/17OeR_xMaeFPwD0MwFWp4ZAF9ksG7l_Dw?usp=sharing',
+      '1_Genap_agama_modul': 'https://drive.google.com/drive/folders/1Axu3r9wBi7SFb080pYfnkCV3e6AElCxi?usp=sharing',
+      '1_Genap_bing_modul': 'https://drive.google.com/drive/folders/1oBiDzjoyyr6zXZv5aDoxGHbscAbsMbct?usp=sharing',
+      '1_Genap_mulok_modul': 'https://docs.google.com/document/d/1kmfPhJ6jh0xNb8kknbxnnpWGMIv6qyKV/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      
+     '1_Genap_ipas_cp': '',
+      '1_Genap_mtk_cp': 'https://docs.google.com/document/d/1xbmuXC0qTPvmZRF-ONLpfFsh__FXpcnM/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_bindo_cp': 'https://docs.google.com/document/d/1j3IzivAypJ_13uibgBdw2A0PVURFhlvn/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_pkn_cp': 'https://docs.google.com/document/d/16b7nSy0dAufCb_gezPA-2G4lHcBGt9q6/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_seni_cp': 'https://docs.google.com/document/d/1XAFu3wQzABYNqex4Re_MEAXcUvNSoMdK/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_pjok_cp': 'https://docs.google.com/document/d/1hQWMAKEvFKm6Qo7yq0GoevRjKccYKqNV/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_agama_cp': 'https://docs.google.com/document/d/1fpHTrww10RHRqgREYRo0yZbVcgNTrE8p/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_bing_cp': 'https://docs.google.com/document/d/1J70l7eyzE737aXTCRTNvj19l4cO7m0Yu/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_mulok_cp': 'https://docs.google.com/document/d/103efPwzL4zZRe5ys32Rmfl0XneFlz-Uu/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+     
+     '1_Genap_ipas_atp': '',
+      '1_Genap_mtk_atp': 'https://docs.google.com/document/d/1au-KxvVwhdDx3r1QNrtc-UGtJyQn3Ypp/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_bindo_atp': 'https://drive.google.com/file/d/120YxGq_O8cpaK7LBMWmtfEU2G_RP5Bea/view?usp=sharing',
+      '1_Genap_pkn_atp': 'https://docs.google.com/document/d/1utf2f6mq315zHoBlu5vs3I3Akjopm4a9/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_seni_atp': 'https://docs.google.com/document/d/1tE4b97A6YIaSRpwScZ3cgbnEDaQboy62/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_pjok_atp': 'https://docs.google.com/document/d/1qxw-dpIk9vz_S_CFI4g30x1rAfnOCBH9/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_agama_atp': 'https://docs.google.com/document/d/1LxG5RgzJ-aEXBtK4TB-1PZRhIaecJAcf/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_bing_atp': 'https://docs.google.com/document/d/1yNykc5M_8P31cGc2PM-cUpZu-0TW-QtX/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_mulok_atp': 'https://docs.google.com/document/d/1lxYJgCyDlH2cAapAaygXju5ETqJdL-g6/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+     
+
+      '1_Genap_ipas_prota': '',
+      '1_Genap_mtk_prota': 'https://docs.google.com/document/d/12szTCGfezONPS662l-_7ew9ZCU9HigVZ/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_bindo_prota': 'https://docs.google.com/document/d/1wzdyhUwymxjoyEuy3FySxuNL_xT6z2WP/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_pkn_prota': 'https://docs.google.com/document/d/13EJTVC6vtBee0IY6CUhU2WffxJlr4D15/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_seni_prota': 'https://docs.google.com/document/d/1vnu8VcNOef3yHfkGnEDVHzcm5jYK37KX/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_pjok_prota': 'https://docs.google.com/document/d/1nOy0n3u4cXK9IbbE_Tl8taHbkEQZQb7P/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_agama_prota': 'https://docs.google.com/document/d/1ZL-0hf6_XxSh1GgKdYOD9Mmz4qU-G5AG/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_bing_prota': 'https://docs.google.com/document/d/1xgsJrjglGu9kBFhXNHkGvAkEKEuUGlr9/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_mulok_prota': 'https://docs.google.com/document/d/1QqQJmcFhlvhDcceiWkQLAkxunKzX5ZPm/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+     
+      '1_Genap_ipas_promes': '',
+      '1_Genap_mtk_promes': 'https://docs.google.com/document/d/15au8UcX5DbtN3-ciwXEK6evR9xnCsN1u/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_bindo_promes': 'https://docs.google.com/spreadsheets/d/1puJvxcXnRumk-vH6hepKnqdS4ecGQO3t/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_pkn_promes': 'https://docs.google.com/spreadsheets/d/1Sq1OCjXjGbNHgNWzbHk44lTKV1Hqm33J/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_seni_promes': 'https://docs.google.com/spreadsheets/d/1MC45ihocQnsY8SSwFSkHgVXmbVOikaT7/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_pjok_promes': 'https://docs.google.com/spreadsheets/d/1CEEf5DU_U70AYhT0xIRhOV-RdxKmyblT/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_agama_promes': 'https://docs.google.com/document/d/16ZlNA8flhOh1vtXBIXm87vVuvE03V0LF/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_bing_promes': 'https://docs.google.com/spreadsheets/d/1L2osEeEmAO_ddjYaxwZ27kKJyegtnZHG/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_mulok_promes': 'https://docs.google.com/document/d/1IR6gblgPxZfD1QLvkA6iod-P7PJV9DCq/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+    
+      '1_Genap_ipas_kktp': '',
+      '1_Genap_mtk_kktp': 'https://docs.google.com/document/d/1XkuPnjWJz3tTMnCkNToIEI0QSGSrmoK_/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_bindo_kktp': 'https://docs.google.com/document/d/1LH1cs2Bk0fD-bqJ1nHxaFfvupu525amx/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_pkn_kktp': 'https://docs.google.com/document/d/1HTXtDp79gRfRqUsA0w0Gh2cHOVf6Vcew/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_seni_kktp': 'https://docs.google.com/document/d/1Yy5brpALFcrToZmeqVdDU6yXjZdmaaHm/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_pjok_kktp': 'https://docs.google.com/document/d/1-qqCnTtzJPU4oHRCZPAlMRh1FkGYNsyL/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_agama_kktp': 'https://docs.google.com/document/d/1aVONUk5bwb0fD1ETlyshAwNBIYQK1xFp/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_bing_kktp': 'https://docs.google.com/document/d/11vY4DMCR3uBhHfGcJqB5yaxqmcy94UpH/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_mulok_kktp': 'https://docs.google.com/document/d/1uGOl4a-8vXUjAaGlYMgJedY6vQGiLF8x/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      
+      
+      '1_Ganjil_ipas_kisikisi': '',
+      '1_Ganjil_mtk_kisikisi': 'https://docs.google.com/document/d/1Q2xGh_HdPvyhM-7bX8zna_jSTL0s-_Ae/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bindo_kisikisi': 'https://docs.google.com/document/d/1spc9T5mDISFOZWE6J6qqsHmFr1hWb6yN/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_pkn_kisikisi': 'https://docs.google.com/document/d/1P5iAu2b80EU9rpsPMdHXpRlzuViI995c/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_seni_kisikisi': 'https://docs.google.com/document/d/1UOmlHMnvMgcmoM1jw82sH35XH42h24mv/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_pjok_kisikisi': 'https://docs.google.com/document/d/1HxBnEMs3GAo8dO2yeLvXk-4MB-3Zd9EL/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_agama_kisikisi': 'https://docs.google.com/document/d/1lcaZr73juQMO0kM73yiXcVA8BQeWbg4A/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Ganjil_bing_kisikisi': 'https://docs.google.com/document/d/1x0Nua4qN_E5m-ShWHeg8k31aezmagrSz/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_mulok_kisikisi': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      
+      '1_Genap_ipas_lkpd': '',
+      '1_Genap_mtk_lkpd': '',
+      '1_Genap_bindo_lkpd': '',
+      '1_Genap_pkn_lkpd': '',
+      '1_Genap_seni_lkpd': '',
+      '1_Genap_pjok_lkpd': '',
+      '1_Genap_agama_lkpd': '',
+      '1_Genap_bing_lkpd': '',
+      '1_Genap_mulok_lkpd': '',
+
+      '1_Genap_ipas_formatif': '',
+      '1_Genap_mtk_formatif': '',
+      '1_Genap_bindo_formatif': '',
+      '1_Genap_pkn_formatif': '',
+      '1_Genap_seni_formatif': '',
+      '1_Genap_pjok_formatif': '',
+      '1_Genap_agama_formatif': '',
+      '1_Genap_bing_formatif': '',
+      '1_Genap_mulok_formatif': '',
+
+      '1_Genap_ipas_sumatif': '',
+      '1_Genap_mtk_sumatif': 'https://docs.google.com/document/d/1ZNdgR_HgudR300yfXcGfAxub_BYK6GDl/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_bindo_sumatif': 'https://docs.google.com/document/d/17Z-IXDpSQZnjDLML2HNM0Wst2XrcPCDl/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_pkn_sumatif': 'https://docs.google.com/document/d/1oKmI-KE272nhDm93i2_xZKNsBB450rQK/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_seni_sumatif': 'https://docs.google.com/document/d/1XTt4QSQ_M823QPkCh_JLaBWFINlhmoCg/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_pjok_sumatif': 'https://docs.google.com/document/d/1aDVajLNB7muccmCn9xoOA1Zscj0_yzfG/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_agama_sumatif': 'https://docs.google.com/document/d/1heT9p8YN4x6Vov11q01b3QtybDkGl1_G/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_bing_sumatif': 'https://docs.google.com/document/d/1SVWbbSH22k3XBlq37NCxoY3gOmxGp2F1/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '1_Genap_mulok_sumatif': 'https://docs.google.com/document/d/1WEAkE27ho-Dq3JYlMhs-wSWO5jKdiN6u/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+
+
+      // ==================== KELAS 2 ====================
+      // --- Semester Ganjil ---
+      '2_Ganjil_ipas_modul': '',
+      '2_Ganjil_mtk_modul': 'https://drive.google.com/drive/folders/1GByEgzYWjeM_ZLF_UMiMCpR__xEubpuJ?usp=sharing',
+      '2_Ganjil_bindo_modul': 'https://drive.google.com/drive/folders/1K-unbZCrdUe0Wflw_gOF_FyNcizml-zI?usp=sharing',
+      '2_Ganjil_pkn_modul': 'https://drive.google.com/drive/folders/1JJ_ta0joxnMdTa7MsZ0QGlIwmtCS0dZX?usp=sharing',
+      '2_Ganjil_seni_modul': '',
+      '2_Ganjil_pjok_modul': 'https://drive.google.com/drive/folders/1VN8AhPy_kxLrqPtnKskEHATB3nDw-g6Q?usp=sharing',
+      '2_Ganjil_agama_modul': 'https://drive.google.com/drive/folders/1RyTJFWUEX_VnCpYTzI1yDZkmJeQ-wF7y?usp=sharing',
+      '2_Ganjil_bing_modul': 'https://drive.google.com/drive/folders/1DZHQRJKX7Di4N4qer7k1PX5wPcvgIZIa?usp=sharing',
+      '2_Ganjil_mulok_modul': '',
+
+      '2_Ganjil_ipas_cp': '',
+      '2_Ganjil_mtk_cp': 'https://docs.google.com/document/d/158e5AEKzzp_iSQoqRCBG3JLdoJRQtQsf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_bindo_cp': 'https://docs.google.com/document/d/1NxCl4s9Xiq6mfTVcKJJ7abcXhPoOelmO/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_pkn_cp': 'https://docs.google.com/document/d/12qira-SLP6iQEjk5nNUs3VyS7UPfxRQX/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_seni_cp': '',
+      '2_Ganjil_pjok_cp': 'https://docs.google.com/document/d/116rDXo5UzUHtL3c8_b45K80nNHO3v-W8/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_agama_cp': 'https://docs.google.com/document/d/1hOjeUX1VLJZRqnai-AYiwf7XkwXyurs6/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_bing_cp': 'https://docs.google.com/document/d/1PdUe5JXJ8nRmpQ_v08t9vgeeeXvLQEEn/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_mulok_cp': '',
+
+      
+      '2_Ganjil_ipas_atp': '',
+      '2_Ganjil_mtk_atp': 'https://docs.google.com/document/d/1MEBjQhIBZvh33r41YPHNwQJ342kk9ILt/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_bindo_atp': 'https://docs.google.com/document/d/1_HLKyacvlvQb5Pi4uHuVkK_gn_ai7Yyy/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_pkn_atp': 'https://docs.google.com/document/d/1e3okM-Gv4avxBmOG0rwN53DLt5c25Em8/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_seni_atp': '',
+      '2_Ganjil_pjok_atp': 'https://docs.google.com/document/d/1dfaUBpI6HyxjFkBSwLZ-CuzjcN_d47tM/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_agama_atp': 'https://docs.google.com/document/d/1I_FNsR3XwY4Rf_N5sW0KFiIFO_lWpNv4/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_bing_atp': 'https://docs.google.com/document/d/1AKIhRiUK-MN2MMi8gwva6DY48poUkkoj/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_mulok_atp': 'https://docs.google.com/document/d/1lxYJgCyDlH2cAapAaygXju5ETqJdL-g6/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      
+      '2_Ganjil_ipas_prota': '',
+      '2_Ganjil_mtk_prota': 'https://docs.google.com/document/d/1oStfwUXLIcFyGTPJtyGHzfJx54BlsFxW/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_bindo_prota': 'https://docs.google.com/document/d/1YHl1zfNdCijtNH2M7N7YN9fZd41VUIAO/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_pkn_prota': 'https://docs.google.com/document/d/1DNVcGvwMnFt5-0-IAHS_5KFhRXb4DuAx/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_seni_prota': '',
+      '2_Ganjil_pjok_prota': 'https://docs.google.com/document/d/1HwCeioFzKIUwinn7izveyIFMDzlXM5Q9/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_agama_prota': 'https://docs.google.com/document/d/1XyZ-ff0_o5rZA6QFaxFcMtbNzCGPKGtJ/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_bing_prota': 'https://docs.google.com/document/d/1t4QouNLUMdEje3MpHv_V88YikaipZ523/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_mulok_prota': '',
+
+       '2_Ganjil_ipas_promes': '',
+      '2_Ganjil_mtk_promes': 'https://docs.google.com/document/d/1dserWRP1Q26OR7xkHQXLLxqYlPm-RIq5/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_bindo_promes': 'https://docs.google.com/document/d/1IdnJo5I9nidaIIhpXMl0ejZlJ2F4b2ms/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_pkn_promes': 'https://docs.google.com/document/d/1iK_j1AZXqicAyLHEKupQEzo_7jv3x9k5/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_seni_promes': '',
+      '2_Ganjil_pjok_promes': 'https://docs.google.com/document/d/1LKAspJrC1SDoFdKq2I24G8y_a49VHr4q/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_agama_promes': 'https://docs.google.com/document/d/1RD-8XzMKX-oAoIm_oJQzqxoB2c8g_5I3/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_bing_promes': 'https://docs.google.com/document/d/1AUgXvNZGjEJe4-9KRgYFneXhwaFO88R_/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_mulok_promes': '',
+
+      '2_Ganjil_ipas_kktp': '',
+      '2_Ganjil_mtk_kktp': 'https://docs.google.com/document/d/1fEhLP8yYh_zJzeTohvBSvJve1uZYsDRj/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_bindo_kktp': 'https://docs.google.com/document/d/1J95861s9CGbOtMZMMLw6B2T-p_cnJ9FX/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_pkn_kktp': 'https://docs.google.com/document/d/1Gx65-wOlGEMlXXKT7ds3r7YAA-Ov5pQc/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_seni_kktp': '',
+      '2_Ganjil_pjok_kktp': 'https://docs.google.com/document/d/1iYBhBafBwYZMp2c6Rl6YNxA5X5YQVFP7/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_agama_kktp': 'https://docs.google.com/document/d/1fnFuzjElTEzf1_104p24JS2ivElcm0My/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_bing_kktp': 'https://docs.google.com/document/d/1ejbykw3xJCCAYhf7t4c-AotGuuH77nhy/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_mulok_kktp': '',
+      
+      
+      '2_Ganjil_ipas_kisikisi': '',
+      '2_Ganjil_mtk_kisikisi': '',
+      '2_Ganjil_bindo_kisikisi': 'https://docs.google.com/document/d/1-YVG4iY8c8OxribGwlYXceWmDYgOkhU4/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_pkn_kisikisi': 'https://docs.google.com/document/d/1e57KixA7tzwT3gn5PESX5jhnRTT7b9Ld/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_seni_kisikisi': 'https://docs.google.com/document/d/1k5-zaCy428gzCyuqOyf1pChEODGbuMFR/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_pjok_kisikisi': 'https://docs.google.com/document/d/1zdP1X1x7egLIHx2egm7FkAFl2ZVwI-e6/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_agama_kisikisi': 'https://docs.google.com/document/d/1uRyjCHRq8gYh22mZtvXBs9WvzSukNQ8p/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_bing_kisikisi': 'https://docs.google.com/document/d/1lbil5rtpawTu3MDg85KuJNXnT4-3_wAc/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_mulok_kisikisi': '',
+      
+      '2_Ganjil_ipas_lkpd': '',
+      '2_Ganjil_mtk_lkpd': '',
+      '2_Ganjil_bindo_lkpd': '',
+      '2_Ganjil_pkn_lkpd': '',
+      '2_Ganjil_seni_lkpd': '',
+      '2_Ganjil_pjok_lkpd': '',
+      '2_Ganjil_agama_lkpd': '',
+      '2_Ganjil_bing_lkpd': '',
+      '2_Ganjil_mulok_lkpd': '',
+
+      '2_Ganjil_ipas_formatif': '',
+      '2_Ganjil_mtk_formatif': '',
+      '2_Ganjil_bindo_formatif': '',
+      '2_Ganjil_pkn_formatif': '',
+      '2_Ganjil_seni_formatif': '',
+      '2_Ganjil_pjok_formatif': '',
+      '2_Ganjil_agama_formatif': '',
+      '2_Ganjil_bing_formatif': '',
+      '2_Ganjil_mulok_formatif': '',
+
+      '2_Ganjil_ipas_sumatif': 'https://docs.google.com/document/d/1ZQI4c_o821JcwFAYqmgXGhXz329LKOzT/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_mtk_sumatif': 'https://docs.google.com/document/d/1wrH71ti3gr5gJebWRoGj6RSe1nZWf6i3/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_bindo_sumatif': 'https://docs.google.com/document/d/1juZ4CIwlGojwv3N4dJ4NoPRjzFUQ2H9J/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_pkn_sumatif': 'https://docs.google.com/document/d/1vUVMk7eWj0SXRgenk4q0sD1zhsevevQd/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_seni_sumatif': 'https://docs.google.com/document/d/12biZhVdj04_3V88fxiSc26fyDpBcgosO/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_pjok_sumatif': 'https://docs.google.com/document/d/18VRTkzfFrX7E6jAmc6cu5MsKN8zXyFCO/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_agama_sumatif': 'https://docs.google.com/document/d/1GQbmsHtCmUu1scspEheudfl2R8qc7T9Q/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_bing_sumatif': 'https://docs.google.com/document/d/1EVDTt833HwCr_gOzhxAx2oYOL1nXNs-x/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Ganjil_mulok_sumatif': 'https://docs.google.com/document/d/1WEAkE27ho-Dq3JYlMhs-wSWO5jKdiN6u/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      // --- Semester Genap ---
+      '2_Genap_ipas_modul': '',
+      '2_Genap_mtk_modul': 'https://drive.google.com/drive/folders/1alyHjeeRefOxJwrqWGclzXP68KHhKgT5?usp=sharing',
+      '2_Genap_bindo_modul': 'https://drive.google.com/drive/folders/1_KTcFXGZhBpEy0OvXdlLm8epmbYaqRH3?usp=sharing',
+      '2_Genap_pkn_modul': 'https://drive.google.com/drive/folders/1FZim9XmYHGWPyHzO_c2iKzN-AYWSV_y1?usp=sharing',
+      '2_Genap_seni_modul': '',
+      '2_Genap_pjok_modul': 'https://drive.google.com/drive/folders/1VN8AhPy_kxLrqPtnKskEHATB3nDw-g6Q?usp=sharing',
+      '2_Genap_agama_modul': 'https://drive.google.com/drive/folders/1PTtvevhkJtunu1T_poEnpH5yCwJRbCOq?usp=sharing',
+      '2_Genap_bing_modul': 'https://drive.google.com/drive/folders/1gXneF7-Q5yjVZOPjkt5df_UxSLTs-QrU?usp=sharing',
+      '2_Genap_mulok_modul': 'https://docs.google.com/document/d/1_YOoHIVrnsz7jAW-WN_RXkEsrzQ0Ox9J/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      '2_Genap_ipas_cp': '',
+      '2_Genap_mtk_cp': 'https://docs.google.com/document/d/158e5AEKzzp_iSQoqRCBG3JLdoJRQtQsf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_bindo_cp': 'https://docs.google.com/document/d/1NxCl4s9Xiq6mfTVcKJJ7abcXhPoOelmO/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_pkn_cp': 'https://docs.google.com/document/d/12qira-SLP6iQEjk5nNUs3VyS7UPfxRQX/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_seni_cp': '',
+      '2_Genap_pjok_cp': '',
+      '2_Genap_agama_cp': 'https://docs.google.com/document/d/1hOjeUX1VLJZRqnai-AYiwf7XkwXyurs6/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_bing_cp': 'https://docs.google.com/document/d/1PdUe5JXJ8nRmpQ_v08t9vgeeeXvLQEEn/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_mulok_cp': '',
+
+      '2_Genap_ipas_atp': '',
+      '2_Genap_mtk_atp': 'https://docs.google.com/document/d/1N2wrf26f_qBQeSVBNfLSAJDypwGfOgdL/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_bindo_atp': 'https://docs.google.com/document/d/1X_dYWnsOMwqhEXcYW_oWvDdUA09sklq3/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_pkn_atp': 'https://docs.google.com/document/d/1raL_JX4Tddb2-5czH6FehEEq82M0mm-8/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_seni_atp': '',
+      '2_Genap_pjok_atp': 'https://docs.google.com/document/d/1xdNLskCuADwBRhr7fXell92jJZS4mZmP/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_agama_atp': 'https://docs.google.com/document/d/117OkwdXvV7pkLGuzPnXwcQN04ZZomFR5/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_bing_atp': 'https://docs.google.com/document/d/1JcZjT1WLK2_sLIEjq9K5hdzm40QUu_Zh/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_mulok_atp': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+    
+      '2_Genap_ipas_prota': '',
+      '2_Genap_mtk_prota': 'https://docs.google.com/document/d/1W-tJFetpRBCOIvmB03Rk0YAj37Qpi0_H/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_bindo_prota': 'https://docs.google.com/document/d/14kLh2quB-eElQSw1Qos7a22cuq5EKWVJ/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_pkn_prota': 'https://docs.google.com/document/d/1yKlUd7Ym-t4GHo4fqMyXdemhdZVkkYXa/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_seni_prota': '',
+      '2_Genap_pjok_prota': 'https://docs.google.com/document/d/10j9_Jy1DlgpWrOWCscrfRQErQijr5mzH/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_agama_prota': 'https://docs.google.com/document/d/1_APRimB_HX9E3Dm-SIpaJG-oDmxcVmBo/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_bing_prota': 'https://docs.google.com/document/d/1awP6r-aApY3LF3EPgZJ1TmD3524xxhw-/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_mulok_prota': 'https://docs.google.com/document/d/1IR6gblgPxZfD1QLvkA6iod-P7PJV9DCq/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      
+       '2_Genap_ipas_promes': '',
+      '2_Genap_mtk_promes': 'https://docs.google.com/document/d/1buJMD2umeQeaV3QlCdDjV4PyQPtPzdpw/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_bindo_promes': 'https://docs.google.com/document/d/1Ir8N25t9MMvDRWDE5CW-y5k9O_gqjmF1/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_pkn_promes': 'https://docs.google.com/document/d/1v9VYPmXcJxaQLn6N1z58NV4VAVcxSYU8/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_seni_promes': '',
+      '2_Genap_pjok_promes': 'https://docs.google.com/document/d/1CtjP9jVXFJQIE4HlJeTDtJFdiRq8VOop/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_agama_promes': 'https://docs.google.com/document/d/1sWcwxpNh8PA8KPe7WlOzKrGHougsa15k/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_bing_promes': 'https://docs.google.com/document/d/1NiqTsGbQMA9AGeL-fgs6jNwFQtVnT46x/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_mulok_promes': 'https://docs.google.com/document/d/1IR6gblgPxZfD1QLvkA6iod-P7PJV9DCq/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      '2_Genap_ipas_kktp': '',
+      '2_Genap_mtk_kktp': 'https://docs.google.com/document/d/103E-2atJXVWcg6bnv7tLuT7WfwxgRF6J/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_bindo_kktp': 'https://docs.google.com/document/d/1HbQ-GBiztckBenzgQdJxwJ48MwEH7O9L/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_pkn_kktp': 'https://docs.google.com/document/d/1U7ejk60HktfTkMwAGaQY2c406dcp3x_T/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_seni_kktp': '',
+      '2_Genap_pjok_kktp': 'https://docs.google.com/document/d/1YMb0ZGA68uKsXMeaSTqvWjPe5omD3B3q/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_agama_kktp': 'https://docs.google.com/document/d/15TwXUvT0iN9Mrsy2M_o8wQoeMv-kHcrB/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_bing_kktp': 'https://docs.google.com/document/d/1uPZxXbdWC7bpd7IZalYytVC3Poy8_e7m/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_mulok_kktp': '',
+      
+      
+      '2_Genap_ipas_kisikisi': '',
+      '2_Genap_mtk_kisikisi': '',
+      '2_Genap_bindo_kisikisi': '',
+      '2_Genap_pkn_kisikisi': '',
+      '2_Genap_seni_kisikisi': '',
+      '2_Genap_pjok_kisikisi': '',
+      '2_Genap_agama_kisikisi': '',
+      '2_Genap_bing_kisikisi': '',
+      '2_Genap_mulok_kisikisi': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      
+      '2_Genap_ipas_lkpd': '',
+      '2_Genap_mtk_lkpd': '',
+      '2_Genap_bindo_lkpd': '',
+      '2_Genap_pkn_lkpd': '',
+      '2_Genap_seni_lkpd': '',
+      '2_Genap_pjok_lkpd': '',
+      '2_Genap_agama_lkpd': '',
+      '2_Genap_bing_lkpd': '',
+      '2_Genap_mulok_lkpd': '',
+
+      '2_Genap_ipas_formatif': '',
+      '2_Genap_mtk_formatif': '',
+      '2_Genap_bindo_formatif': '',
+      '2_Genap_pkn_formatif': '',
+      '2_Genap_seni_formatif': '',
+      '2_Genap_pjok_formatif': '',
+      '2_Genap_agama_formatif': '',
+      '2_Genap_bing_formatif': '',
+      '2_Genap_mulok_formatif': '',
+
+      '2_Genap_ipas_sumatif': 'https://docs.google.com/document/d/1ZQI4c_o821JcwFAYqmgXGhXz329LKOzT/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_mtk_sumatif': 'https://docs.google.com/document/d/1H1kxywQt_1s-4xYZCZ0GeRAU7NEucU07/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_bindo_sumatif': 'https://docs.google.com/document/d/1Fep3JSN9rt_vm09HJbrp-SQPozICUEfg/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_pkn_sumatif': 'https://docs.google.com/document/d/1FTSApGVDboxdujirURDzwKqQx8tj3pKC/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_seni_sumatif': 'https://docs.google.com/document/d/1F2cGtW_-1XFgwnjBTSuAxDO6knnILDZ1/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_pjok_sumatif': 'https://docs.google.com/document/d/1ymWvjyWBy2IJjaHTvaIIDEUviddLLjIw/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_agama_sumatif': 'https://docs.google.com/document/d/1c5hkgSxRtpbJihm2rXu-VHduOYDlca1J/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_bing_sumatif': 'https://docs.google.com/document/d/1cy4qeI7wKTsrjHgphMrTJKzI0AYXEqxu/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '2_Genap_mulok_sumatif': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+
+
+      // ==================== KELAS 3 ====================
+      // --- Semester Ganjil ---
+      '3_Ganjil_ipas_modul': 'https://docs.google.com/document/d/1aWaMr8Hh8lo3xU0Wm900jMR3SnQFg3Sk/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_mtk_modul': 'https://docs.google.com/document/d/1yYre8FVBuIw0yKaap6VtYdSid2gyS8Lm/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_bindo_modul': 'https://docs.google.com/document/d/15Fid0zTKXIA3sEISZV0fnDr9cqNsFxdW/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_pkn_modul': 'https://docs.google.com/document/d/17jO4uxZ9XTG1-rqczdXBJrRZhfyh6lpc/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_seni_modul': '',
+      '3_Ganjil_pjok_modul': 'https://docs.google.com/document/d/1ToA9J05fFkhY9SRMjLnEXdIinDt25v6u/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_agama_modul': 'https://drive.google.com/drive/folders/1Fa2jXqoKCZgau-BZflFQWM008KUoCBRq?usp=sharing',
+      '3_Ganjil_bing_modul': 'https://docs.google.com/document/d/193O1LohVTDulLk79395KGMS-HQvdCYkf/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_mulok_modul': '',
+
+      '3_Ganjil_ipas_cp': 'https://docs.google.com/document/d/19yeptqMTc3CIKSA2KYbZ8-XCG2EaGZuz/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_mtk_cp': 'https://docs.google.com/document/d/1sZvnGLtHM-8Bkgak7g-sXKGw_4YpmKMB/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_bindo_cp': 'https://docs.google.com/document/d/1ujcLYnSCUgctlnnaKRGj81nvZazqYVj1/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_pkn_cp': 'https://docs.google.com/document/d/1yQ2gyvTjVh83d2b2ZvyRZAfTtYa2PQws/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_seni_cp': 'https://docs.google.com/document/d/1K_Gq70GbWEeLmFuhiPrPW2iwv0OOhUgL/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_pjok_cp': 'https://docs.google.com/document/d/1xmeIJtK4yyrOCWD_jqXVJHwgeItXai0M/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_agama_cp': 'https://docs.google.com/document/d/19kY7CoB87J-GIN_A8_doQWCgBk8vzDbZ/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_bing_cp': 'https://docs.google.com/document/d/1aqWCQY2rgR2NMlv5rjoW1WBwrQhr-8-Z/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_mulok_cp': 'https://docs.google.com/document/d/13ITS9BXoH9CW26eUaJqYy5MPam2bTABw/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+       '3_Ganjil_ipas_atp': 'https://docs.google.com/document/d/1PZazyLdUSQBYk79RI9Hok2R_NiKrWDr-/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_mtk_atp': 'https://docs.google.com/document/d/1KQH2kbECTetjEFjQgtODPBfZLYAOm23K/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_bindo_atp': 'https://docs.google.com/document/d/1ai3vBA4vWeq_iAOvNMpbP2YtTzdU9U_h/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_pkn_atp': 'https://docs.google.com/document/d/1aEBcPl8L7a2cEwn9VcQa2O-7cinyLJrQ/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_seni_atp': 'https://docs.google.com/document/d/1og2xltw6TNdPQnntjGSiw9g7Uys8mEs_/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_pjok_atp': 'https://docs.google.com/document/d/1eM66vbyPkntGmMYjuuWtwmf0RomZGJXx/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_agama_atp': 'https://docs.google.com/document/d/1a-t1_9zzdPY1MVZlooy0DuZn5LRX1OP0/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_bing_atp': 'https://docs.google.com/document/d/1m8RXDLa2JcVcrEGRieHqRcmBiObeEH7y/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_mulok_atp': 'https://docs.google.com/document/d/1sHDudLlcBlAkB7h5iRHXK8fJo840FSSE/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      '3_Ganjil_ipas_kktp': 'https://docs.google.com/document/d/1WEjDcyFbuL30eb8tO03FIEZlmxCxb6-K/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_mtk_kktp': '',
+      '3_Ganjil_bindo_kktp': '',
+      '3_Ganjil_pkn_kktp': '',
+      '3_Ganjil_seni_kktp': '',
+      '3_Ganjil_pjok_kktp': '',
+      '3_Ganjil_agama_kktp': '',
+      '3_Ganjil_bing_kktp': '',
+      '3_Ganjil_mulok_kktp': '',
+      
+      '3_Ganjil_ipas_prota': 'https://docs.google.com/document/d/1qGWw9n6Q9qatIE1hPfszJBhR1eeckXif/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_mtk_prota': 'https://docs.google.com/document/d/1BJWuEHLDVKMSmAAyLISxQtJAk6AxGTGf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_bindo_prota': 'https://docs.google.com/document/d/1HpsuaVoqJHl8Kv7BAFjZC767n2kqVaOX/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_pkn_prota': 'https://docs.google.com/document/d/1_JGEvFL4QSnej5QQIbVLInGtX3BToKi7/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_seni_prota': 'https://docs.google.com/document/d/1ELYM96a5tzZnc8HophY0uEVhr9PYVFbI/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_pjok_prota': 'https://docs.google.com/document/d/1ueZWr0Erm1fhUfVLYevpeSRLzqk_AbF8/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_agama_prota': 'https://docs.google.com/document/d/1Z0K57avtk0H5nFQxf8HGzJkWw7B8OiqO/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_bing_prota': 'https://docs.google.com/document/d/1-tVU3rH_-Zd5ms6-hbEFjbJXp1QZIdSy/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_mulok_prota': 'https://docs.google.com/document/d/1tvY5EtFanI8lQrH15sOERU4Eu9ci8s58/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+       '3_Ganjil_ipas_promes': 'https://docs.google.com/document/d/1F9OYHeKiwR3sqY8_LuLRL4f4TZUvs3f2/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_mtk_promes': '',
+      '3_Ganjil_bindo_promes': '',
+      '3_Ganjil_pkn_promes': '',
+      '3_Ganjil_seni_promes': '',
+      '3_Ganjil_pjok_promes': '',
+      '3_Ganjil_agama_promes': '',
+      '3_Ganjil_bing_promes': '',
+      '3_Ganjil_mulok_promes': '',
+
+      '3_Ganjil_ipas_kisikisi': '',
+      '3_Ganjil_mtk_kisikisi': 'https://docs.google.com/document/d/1M5B3-8cMgZCopQcTQ3BkPGu0-bav9c1u/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_bindo_kisikisi': '',
+      '3_Ganjil_pkn_kisikisi': '',
+      '3_Ganjil_seni_kisikisi': '',
+      '3_Ganjil_pjok_kisikisi': '',
+      '3_Ganjil_agama_kisikisi': '',
+      '3_Ganjil_bing_kisikisi': 'https://docs.google.com/document/d/1fVAl9gGvuWUcuzY653LIeoLKxmkRv3-W/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_mulok_kisikisi': '',
+      
+      '3_Ganjil_ipas_lkpd': '',
+      '3_Ganjil_mtk_lkpd': '',
+      '3_Ganjil_bindo_lkpd': '',
+      '3_Ganjil_pkn_lkpd': '',
+      '3_Ganjil_seni_lkpd': '',
+      '3_Ganjil_pjok_lkpd': '',
+      '3_Ganjil_agama_lkpd': '',
+      '3_Ganjil_bing_lkpd': '',
+      '3_Ganjil_mulok_lkpd': '',
+
+      '3_Ganjil_ipas_formatif': '',
+      '3_Ganjil_mtk_formatif': '',
+      '3_Ganjil_bindo_formatif': '',
+      '3_Ganjil_pkn_formatif': '',
+      '3_Ganjil_seni_formatif': '',
+      '3_Ganjil_pjok_formatif': '',
+      '3_Ganjil_agama_formatif': '',
+      '3_Ganjil_bing_formatif': '',
+      '3_Ganjil_mulok_formatif': '',
+
+      '3_Ganjil_ipas_sumatif': 'https://docs.google.com/document/d/13u9R0dlhegm1ibqBjzglcWKbARHL-lJJ/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_mtk_sumatif': 'https://docs.google.com/document/d/1kumAwNAe61kakFEBedukcEj6PqULfTh_/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_bindo_sumatif': 'https://docs.google.com/document/d/1fwi6kZPN8uAX_ngP_rUcCFNOKvOfjNzg/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_pkn_sumatif': 'https://docs.google.com/document/d/1vJT__82uvUgG6nHo6DpkQg7p9v0_hNJg/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_seni_sumatif': 'https://docs.google.com/document/d/1MqLyAyE57E45Q7CEfRTC00WIH34KX3o8/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_pjok_sumatif': 'https://docs.google.com/document/d/1vXcAVUvXPyPBXb_dFtpuyNt64XADz_JL/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_agama_sumatif': 'https://docs.google.com/document/d/163CD3cnubR_hIfPiMfQYmeSb-ijzVBMk/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_bing_sumatif': 'https://docs.google.com/document/d/17cDbVFMjeWTTTOzpqHI7FkoXcRArF20n/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Ganjil_mulok_sumatif': 'https://docs.google.com/document/d/1jX-qs1NV6t1U4gNghs5tJ9PjJ3eoBjv3/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      // --- Semester Genap ---
+      '3_Genap_ipas_modul': 'https://docs.google.com/document/d/1jP1hntleLLHuYhlH1GNO89Rdq8TyBc2M/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_mtk_modul': 'https://docs.google.com/document/d/1wLx3DgwH3xJMmY1gkzXu9LJFpPzc1ho3/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_bindo_modul': 'https://docs.google.com/document/d/1TluRkz608gmKDYLtlMncQSHsh3hWNPTB/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_pkn_modul': 'https://docs.google.com/document/d/1xGxldlZEVGA-3G2QkhqYTlBvrzEW37WL/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_seni_modul': '',
+      '3_Genap_pjok_modul': 'https://docs.google.com/document/d/1Zw_O11dE6g9obPyF-yYSn05VBHSUXR_i/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_agama_modul': 'https://drive.google.com/drive/folders/1FGvoPfOVEQcrUNGJ7MTooWvDRNpYTeQP?usp=sharing',
+      '3_Genap_bing_modul': 'https://docs.google.com/document/d/1Ni6Cp8fyW2mDV5obq3dt6nl190OhwcIr/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_mulok_modul': 'https://docs.google.com/document/d/15Q1khLE4kxX5Z7JSDdjZXD2zY3DVVFG6/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      '3_Genap_ipas_cp': 'https://docs.google.com/document/d/1B5O5pmXBZ0VkhTnxtlAn2YFPLCsyq_U3/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_mtk_cp': 'https://docs.google.com/document/d/1sZvnGLtHM-8Bkgak7g-sXKGw_4YpmKMB/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_bindo_cp': 'https://docs.google.com/document/d/1ujcLYnSCUgctlnnaKRGj81nvZazqYVj1/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_pkn_cp': 'https://docs.google.com/document/d/1yQ2gyvTjVh83d2b2ZvyRZAfTtYa2PQws/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_seni_cp': 'https://docs.google.com/document/d/1K_Gq70GbWEeLmFuhiPrPW2iwv0OOhUgL/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_pjok_cp': 'https://docs.google.com/document/d/1xmeIJtK4yyrOCWD_jqXVJHwgeItXai0M/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_agama_cp': 'https://docs.google.com/document/d/19kY7CoB87J-GIN_A8_doQWCgBk8vzDbZ/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_bing_cp': 'https://docs.google.com/document/d/1aqWCQY2rgR2NMlv5rjoW1WBwrQhr-8-Z/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_mulok_cp': 'https://docs.google.com/document/d/13ITS9BXoH9CW26eUaJqYy5MPam2bTABw/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      '3_Genap_ipas_atp': 'https://docs.google.com/document/d/16L8mKBLufWgUPUYA65dzJvRhcq6shZsk/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_mtk_atp': 'https://docs.google.com/document/d/18d8cpNgeaaooQsu-hKN8HFIwl5ACJJP9/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_bindo_atp': 'https://docs.google.com/document/d/1ABQ_IRfkus06cepzJOKgfduI8y5ZF8uo/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_pkn_atp': 'https://docs.google.com/document/d/1zVjglELLeMJw6N1VaBA0b-XD44hoFh7F/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_seni_atp': 'https://docs.google.com/document/d/16rou-_zFmBzssSMbzPrmYP9RnNC_a_DW/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_pjok_atp': 'https://docs.google.com/document/d/1pfqnF86UI58UTuZWguYhqIxnJMkbxU5M/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_agama_atp': 'https://docs.google.com/document/d/1JlqmN-g8pTevOaPnFANGijWmEKfRQnqM/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_bing_atp': 'https://docs.google.com/document/d/1xmM_tpgoBSFW6HODiUVoKhSQwuOfWAoz/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_mulok_atp': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 4. PROTA (Kelas 3 Genap)
+  '3_Genap_ipas_prota': '',
+  '3_Genap_mtk_prota': '',
+  '3_Genap_bindo_prota': '',
+  '3_Genap_pkn_prota': '',
+  '3_Genap_seni_prota': '',
+  '3_Genap_pjok_prota': '',
+  '3_Genap_agama_prota': '',
+  '3_Genap_bing_prota': '',
+  '3_Genap_mulok_prota': 'https://docs.google.com/document/d/1IR6gblgPxZfD1QLvkA6iod-P7PJV9DCq/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 5. PROMES (Kelas 3 Genap)
+  '3_Genap_ipas_promes': '',
+  '3_Genap_mtk_promes': '',
+  '3_Genap_bindo_promes': '',
+  '3_Genap_pkn_promes': '',
+  '3_Genap_seni_promes': '',
+  '3_Genap_pjok_promes': '',
+  '3_Genap_agama_promes': '',
+  '3_Genap_bing_promes': '',
+  '3_Genap_mulok_promes': 'https://docs.google.com/document/d/1IR6gblgPxZfD1QLvkA6iod-P7PJV9DCq/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      '3_Genap_ipas_kktp': 'https://docs.google.com/document/d/1WEjDcyFbuL30eb8tO03FIEZlmxCxb6-K/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_mtk_kktp': '',
+      '3_Genap_bindo_kktp': '',
+      '3_Genap_pkn_kktp': '',
+      '3_Genap_seni_kktp': '',
+      '3_Genap_pjok_kktp': '',
+      '3_Genap_agama_kktp': '',
+      '3_Genap_bing_kktp': '',
+      '3_Genap_mulok_kktp': '',
+      
+      
+      '3_Genap_ipas_kisikisi': '',
+      '3_Genap_mtk_kisikisi': '',
+      '3_Genap_bindo_kisikisi': '',
+      '3_Genap_pkn_kisikisi': '',
+      '3_Genap_seni_kisikisi': '',
+      '3_Genap_pjok_kisikisi': '',
+      '3_Genap_agama_kisikisi': '',
+      '3_Genap_bing_kisikisi': '',
+      '3_Genap_mulok_kisikisi': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      
+      '3_Genap_ipas_lkpd': '',
+      '3_Genap_mtk_lkpd': '',
+      '3_Genap_bindo_lkpd': '',
+      '3_Genap_pkn_lkpd': '',
+      '3_Genap_seni_lkpd': '',
+      '3_Genap_pjok_lkpd': '',
+      '3_Genap_agama_lkpd': '',
+      '3_Genap_bing_lkpd': '',
+      '3_Genap_mulok_lkpd': '',
+
+      '3_Genap_ipas_formatif': '',
+      '3_Genap_mtk_formatif': '',
+      '3_Genap_bindo_formatif': '',
+      '3_Genap_pkn_formatif': '',
+      '3_Genap_seni_formatif': '',
+      '3_Genap_pjok_formatif': '',
+      '3_Genap_agama_formatif': '',
+      '3_Genap_bing_formatif': '',
+      '3_Genap_mulok_formatif': '',
+
+      '3_Genap_ipas_sumatif': 'https://docs.google.com/document/d/13bCliKf18WBWEUk53DU8RI5xsUHM3xEo/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_mtk_sumatif': 'https://docs.google.com/document/d/1C-hxCJf-OvH_sprrb4veaWp9qHoqX1Gr/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_bindo_sumatif': 'https://docs.google.com/document/d/12Zo9aI5kZlNTiCYEZNWNj1GOnaaJXEWc/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_pkn_sumatif': 'https://docs.google.com/document/d/1RrhmnRF6ktOiLe-e3tXT_aLQXxtxPs4D/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_seni_sumatif': 'https://docs.google.com/document/d/1Y2o7xXJnABqujGQmCyZTejIQ3whMq8JN/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_pjok_sumatif': 'https://docs.google.com/document/d/1s6kZoyinIsWKVu2bB8PLcUefPRGZ2jwi/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_agama_sumatif': 'https://docs.google.com/document/d/164SFOGGR9jiYLipEo41bv0L114TbRGnk/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_bing_sumatif': 'https://docs.google.com/document/d/1NiEh8zc7rxwYEHdDRuQlvuwLV_j_rWm-/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '3_Genap_mulok_sumatif': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+
+
+            // ==================== KELAS 4 ====================
+      // --- Semester Ganjil ---
+      '4_Ganjil_ipas_modul': 'https://drive.google.com/file/d/1dnN2fYBQzgkhYZql_UaL1tfurCC8xPgO/view?usp=sharing',
+      '4_Ganjil_mtk_modul': 'https://drive.google.com/file/d/1reYdmD8pOcATAVzM9rx9ahbcUwMlu9z2/view?usp=sharing',
+      '4_Ganjil_bindo_modul': 'https://drive.google.com/file/d/1ruuztlCEqm0P6H3zbGpb-zt-7l5Dl8g3/view?usp=sharing',
+      '4_Ganjil_pkn_modul': 'https://drive.google.com/file/d/1AzdiMitD0mEjwQAXFXJBNklCJwUYMR0E/view?usp=sharing',
+      '4_Ganjil_seni_modul': 'https://drive.google.com/file/d/10EaIJqyzVxyxjpW-0s_cOyxLLP4LDO2Y/view?usp=sharing',
+      '4_Ganjil_pjok_modul': '',
+      '4_Ganjil_agama_modul': 'https://drive.google.com/drive/folders/1xFxYeXNZChtm1lU3ncRls36fEeYJUAAN?usp=sharing',
+      '4_Ganjil_bing_modul': 'https://drive.google.com/file/d/1W6epzNObXdD_qN9Z_cr9M_kY2750-QNy/view?usp=sharing',
+      '4_Ganjil_mulok_modul': '',
+
+  '4_Ganjil_ipas_cp': '',
+  '4_Ganjil_mtk_cp': '',
+  '4_Ganjil_bindo_cp': '',
+  '4_Ganjil_pkn_cp': '',
+  '4_Ganjil_seni_cp': '',
+  '4_Ganjil_pjok_cp': '',
+  '4_Ganjil_agama_cp': '',
+  '4_Ganjil_bing_cp': '',
+  '4_Ganjil_mulok_cp': '',
+      
+  '4_Ganjil_ipas_atp': '',
+  '4_Ganjil_mtk_atp': '',
+  '4_Ganjil_bindo_atp': '',
+  '4_Ganjil_pkn_atp': '',
+  '4_Ganjil_seni_atp': '',
+  '4_Ganjil_pjok_atp': '',
+  '4_Ganjil_agama_atp': '',
+  '4_Ganjil_bing_atp': '',
+  '4_Ganjil_mulok_atp': 'https://docs.google.com/document/d/1sHDudLlcBlAkB7h5iRHXK8fJo840FSSE/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+   '4_Ganjil_ipas_prota': '',
+  '4_Ganjil_mtk_prota': '',
+  '4_Ganjil_bindo_prota': '',
+  '4_Ganjil_pkn_prota': '',
+  '4_Ganjil_seni_prota': '',
+  '4_Ganjil_pjok_prota': '',
+  '4_Ganjil_agama_prota': '',
+  '4_Ganjil_bing_prota': '',
+  '4_Ganjil_mulok_prota': '',
+
+   '4_Ganjil_ipas_promes': '',
+  '4_Ganjil_mtk_promes': '',
+  '4_Ganjil_bindo_promes': '',
+  '4_Ganjil_pkn_promes': '',
+  '4_Ganjil_seni_promes': '',
+  '4_Ganjil_pjok_promes': '',
+  '4_Ganjil_agama_promes': '',
+  '4_Ganjil_bing_promes': '',
+  '4_Ganjil_mulok_promes': '',
+
+      '4_Ganjil_ipas_kktp': '',
+      '4_Ganjil_mtk_kktp': '',
+      '4_Ganjil_bindo_kktp': '',
+      '4_Ganjil_pkn_kktp': '',
+      '4_Ganjil_seni_kktp': '',
+      '4_Ganjil_pjok_kktp': '',
+      '4_Ganjil_agama_kktp': '',
+      '4_Ganjil_bing_kktp': '',
+      '4_Ganjil_mulok_kktp': '',
+      
+      
+      '4_Ganjil_ipas_kisikisi': 'https://docs.google.com/document/d/10C6iDgttehyIWt094VzWLcwiF8mFcxWY/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_mtk_kisikisi': 'https://docs.google.com/document/d/1WjeYLjcGkrAjww4YPP1PBHAgHkwZ26-R/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_bindo_kisikisi': 'https://docs.google.com/document/d/1_y4VGHaEoIfyXd64HUWM9mJ1upuY3VGU/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_pkn_kisikisi': 'https://docs.google.com/document/d/1wU5mXE0S8_mBZPlmx4BaASkRIyL5yOUA/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_seni_kisikisi': 'https://docs.google.com/document/d/17AbgnrQ61zPEhvJIoGyTpZ1MpUR2iGxd/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_pjok_kisikisi': 'https://docs.google.com/document/d/1XCrqdvhIp29hbndebcdGVzhnNmK5rrVF/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_agama_kisikisi': 'https://docs.google.com/document/d/1JU16XZpB9yvrctQQfEdAO8NMiTUGDLt4/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_bing_kisikisi': 'https://docs.google.com/document/d/19nuzFsFOAhRVkt-UnSm_3Bv7_kgAQqhL/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_mulok_kisikisi': '',
+      
+      '4_Ganjil_ipas_lkpd': '',
+      '4_Ganjil_mtk_lkpd': '',
+      '4_Ganjil_bindo_lkpd': '',
+      '4_Ganjil_pkn_lkpd': '',
+      '4_Ganjil_seni_lkpd': '',
+      '4_Ganjil_pjok_lkpd': '',
+      '4_Ganjil_agama_lkpd': '',
+      '4_Ganjil_bing_lkpd': '',
+      '4_Ganjil_mulok_lkpd': '',
+
+      '4_Ganjil_ipas_formatif': '',
+      '4_Ganjil_mtk_formatif': '',
+      '4_Ganjil_bindo_formatif': '',
+      '4_Ganjil_pkn_formatif': '',
+      '4_Ganjil_seni_formatif': '',
+      '4_Ganjil_pjok_formatif': '',
+      '4_Ganjil_agama_formatif': '',
+      '4_Ganjil_bing_formatif': '',
+      '4_Ganjil_mulok_formatif': '',
+
+      '4_Ganjil_ipas_sumatif': 'https://docs.google.com/document/d/1LET1TBLmu_tAMoSNfvQeGNgTqOLZXBPX/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_mtk_sumatif': 'https://docs.google.com/document/d/1jOP-oJ5BbctS4XbNdvlWUNAe6CaWcxRr/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_bindo_sumatif': 'https://docs.google.com/document/d/1JZe-3XDGCfhrE2zExdmyGTLYWd-cCEQK/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_pkn_sumatif': 'https://docs.google.com/document/d/1n5U_QxTl137UuIN_raGvgqm1A6wL9gMb/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_seni_sumatif': 'https://docs.google.com/document/d/1h6WBSpiQgTTQwqW2c-gW-QsFneI3KDpR/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_pjok_sumatif': 'https://docs.google.com/document/d/1p-jFX-cQ1Q3E8YLDcDAM3qR31uxg66Zw/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_agama_sumatif': 'https://docs.google.com/document/d/17XWdeLGl1ePgasI9Yj0kekoi_v0Vp1DJ/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_bing_sumatif': 'https://docs.google.com/document/d/1oQB3Sqi-YRkOmPGmEsy2Za10uCSAgp6c/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Ganjil_mulok_sumatif': 'https://docs.google.com/document/d/1WMLAIff0c8hAwnL_H_Y1ZTmEkmhRzjjn/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      // --- Semester Genap ---
+      '4_Genap_ipas_modul': 'https://drive.google.com/file/d/1H9LzPHPF4dfOLkAR8C99TRNpDuTExJ45/view?usp=sharing',
+      '4_Genap_mtk_modul': 'https://drive.google.com/file/d/1zHKukezPTTpSn5NIPZErUSaj8BYK0Wmx/view?usp=sharing',
+      '4_Genap_bindo_modul': 'https://drive.google.com/file/d/1fwytYyX61vG8go_5Bqw3Usu2c8rxSDew/view?usp=sharing',
+      '4_Genap_pkn_modul': 'https://drive.google.com/file/d/1uA6MtwBfe8hsh-y08SqBTFD1rNr9qekd/view?usp=sharing',
+      '4_Genap_seni_modul': '',
+      '4_Genap_pjok_modul': '',
+      '4_Genap_agama_modul': 'https://drive.google.com/file/d/1HkmnlqQXf4FXoQAFEeeUgynqgMxE9erJ/view?usp=sharing',
+      '4_Genap_bing_modul': 'https://drive.google.com/file/d/1ax0FFYQL3qrFRKnWHjX5yGIc6bF_1nW2/view?usp=sharing',
+      '4_Genap_mulok_modul': 'https://docs.google.com/document/d/1Y8_oIkQp6UCkUmO0DSI19rf_2cHDXczq/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+        // 2. CP (Kelas 4 Genap)
+  '4_Genap_ipas_cp': '',
+  '4_Genap_mtk_cp': '',
+  '4_Genap_bindo_cp': '',
+  '4_Genap_pkn_cp': '',
+  '4_Genap_seni_cp': '',
+  '4_Genap_pjok_cp': '',
+  '4_Genap_agama_cp': '',
+  '4_Genap_bing_cp': '',
+  '4_Genap_mulok_cp': '',
+
+  // 3. ATP (Kelas 4 Genap)
+  '4_Genap_ipas_atp': '',
+  '4_Genap_mtk_atp': '',
+  '4_Genap_bindo_atp': '',
+  '4_Genap_pkn_atp': '',
+  '4_Genap_seni_atp': '',
+  '4_Genap_pjok_atp': '',
+  '4_Genap_agama_atp': '',
+  '4_Genap_bing_atp': '',
+  '4_Genap_mulok_atp': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 4. PROTA (Kelas 4 Genap)
+  '4_Genap_ipas_prota': '',
+  '4_Genap_mtk_prota': '',
+  '4_Genap_bindo_prota': '',
+  '4_Genap_pkn_prota': '',
+  '4_Genap_seni_prota': '',
+  '4_Genap_pjok_prota': '',
+  '4_Genap_agama_prota': '',
+  '4_Genap_bing_prota': '',
+  '4_Genap_mulok_prota': 'https://docs.google.com/document/d/1IR6gblgPxZfD1QLvkA6iod-P7PJV9DCq/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 5. PROMES (Kelas 4 Genap)
+  '4_Genap_ipas_promes': '',
+  '4_Genap_mtk_promes': '',
+  '4_Genap_bindo_promes': '',
+  '4_Genap_pkn_promes': '',
+  '4_Genap_seni_promes': '',
+  '4_Genap_pjok_promes': '',
+  '4_Genap_agama_promes': '',
+  '4_Genap_bing_promes': '',
+  '4_Genap_mulok_promes': 'https://docs.google.com/document/d/1IR6gblgPxZfD1QLvkA6iod-P7PJV9DCq/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      '4_Genap_ipas_kktp': '',
+      '4_Genap_mtk_kktp': '',
+      '4_Genap_bindo_kktp': '',
+      '4_Genap_pkn_kktp': '',
+      '4_Genap_seni_kktp': '',
+      '4_Genap_pjok_kktp': '',
+      '4_Genap_agama_kktp': '',
+      '4_Genap_bing_kktp': '',
+      '4_Genap_mulok_kktp': '',
+      
+      
+      '4_Genap_ipas_kisikisi': '',
+      '4_Genap_mtk_kisikisi': '',
+      '4_Genap_bindo_kisikisi': '',
+      '4_Genap_pkn_kisikisi': '',
+      '4_Genap_seni_kisikisi': '',
+      '4_Genap_pjok_kisikisi': '',
+      '4_Genap_agama_kisikisi': '',
+      '4_Genap_bing_kisikisi': '',
+      '4_Genap_mulok_kisikisi': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      
+      '4_Genap_ipas_lkpd': '',
+      '4_Genap_mtk_lkpd': '',
+      '4_Genap_bindo_lkpd': '',
+      '4_Genap_pkn_lkpd': '',
+      '4_Genap_seni_lkpd': '',
+      '4_Genap_pjok_lkpd': '',
+      '4_Genap_agama_lkpd': '',
+      '4_Genap_bing_lkpd': '',
+      '4_Genap_mulok_lkpd': '',
+
+      '4_Genap_ipas_formatif': '',
+      '4_Genap_mtk_formatif': '',
+      '4_Genap_bindo_formatif': '',
+      '4_Genap_pkn_formatif': '',
+      '4_Genap_seni_formatif': '',
+      '4_Genap_pjok_formatif': '',
+      '4_Genap_agama_formatif': '',
+      '4_Genap_bing_formatif': '',
+      '4_Genap_mulok_formatif': '',
+
+      '4_Genap_ipas_sumatif': 'https://docs.google.com/document/d/1hbepdFIqAp6kPcBLrw5l_s6AHmMmbnR5/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Genap_mtk_sumatif': 'https://docs.google.com/document/d/1M1NqFl8NqKMTl5Bk3v-ZfB9w7PSrHEnb/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Genap_bindo_sumatif': 'https://docs.google.com/document/d/1zeCmQm07XX0oKxZ5_F8wXFknCad7jF_E/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Genap_pkn_sumatif': 'https://docs.google.com/document/d/1Gfsg-NjQvQLh6OkRorXDQlUirPsLdTir/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Genap_seni_sumatif': 'https://docs.google.com/document/d/1R5iPo-FP-ayF2L0CfC5Hp_UGtmmjn2UY/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Genap_pjok_sumatif': 'https://docs.google.com/document/d/19bkIF15Z-dJBGRJkZPz6iDVWoIE7S4FA/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Genap_agama_sumatif': 'https://docs.google.com/document/d/1xgjAo6CJ38xUvak4B9q0aAraQRvwbOuJ/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Genap_bing_sumatif': 'https://docs.google.com/document/d/1D8woTb2VvDGsRHqWvVmFiNMy7wcRsyWI/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '4_Genap_mulok_sumatif': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+
+
+      // ==================== KELAS 5 ====================
+      // --- Semester Ganjil ---
+      '5_Ganjil_ipas_modul': 'https://drive.google.com/file/d/1MabE0LJfM82yHa7GnDFhfuIeJzaX1OkW/view?usp=sharing',
+      '5_Ganjil_mtk_modul': 'https://drive.google.com/file/d/1RzPNqZRe_9xWvYrgG3j5DjaNtE_u46tE/view?usp=sharing',
+      '5_Ganjil_bindo_modul': 'https://drive.google.com/file/d/1uljsqwQsfyyF0SW1J2xbg5XY2OFhR3xU/view?usp=sharing',
+      '5_Ganjil_pkn_modul': 'https://drive.google.com/file/d/1_0JtRI_sZ_VZMepIpbeR70SjD4MKHvNC/view?usp=sharing',
+      '5_Ganjil_seni_modul': '',
+      '5_Ganjil_pjok_modul': 'https://drive.google.com/file/d/1fQYqjT8742VAd5B2AIYuOOaPf16c_CKG/view?usp=sharing',
+      '5_Ganjil_agama_modul': 'https://drive.google.com/drive/folders/1Kv2X8-QNqMy72R_OK56ogf1deaAFrEf2?usp=sharing',
+      '5_Ganjil_bing_modul': 'https://drive.google.com/file/d/1FICJhyIJoD83L_6gLXHnwvxba1UmsfaE/view?usp=sharing',
+      '5_Ganjil_mulok_modul': 'https://docs.google.com/document/d/1ykxXaxcm89sfCdXxuzwFn2cWR49Pk0B_/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      '5_Ganjil_ipas_cp': '',
+  '5_Ganjil_mtk_cp': '',
+  '5_Ganjil_bindo_cp': '',
+  '5_Ganjil_pkn_cp': '',
+  '5_Ganjil_seni_cp': '',
+  '5_Ganjil_pjok_cp': '',
+  '5_Ganjil_agama_cp': '',
+  '5_Ganjil_bing_cp': '',
+  '5_Ganjil_mulok_cp': 'https://docs.google.com/document/d/14HR9z0Melymaxx0goTpEw241pGujrYEY/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 3. ATP (Kelas 5 Ganjil)
+  '5_Ganjil_ipas_atp': '',
+  '5_Ganjil_mtk_atp': '',
+  '5_Ganjil_bindo_atp': '',
+  '5_Ganjil_pkn_atp': '',
+  '5_Ganjil_seni_atp': '',
+  '5_Ganjil_pjok_atp': '',
+  '5_Ganjil_agama_atp': '',
+  '5_Ganjil_bing_atp': '',
+  '5_Ganjil_mulok_atp': 'https://docs.google.com/document/d/1sHDudLlcBlAkB7h5iRHXK8fJo840FSSE/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 4. PROTA (Kelas 5 Ganjil)
+  '5_Ganjil_ipas_prota': '',
+  '5_Ganjil_mtk_prota': '',
+  '5_Ganjil_bindo_prota': '',
+  '5_Ganjil_pkn_prota': '',
+  '5_Ganjil_seni_prota': '',
+  '5_Ganjil_pjok_prota': '',
+  '5_Ganjil_agama_prota': '',
+  '5_Ganjil_bing_prota': '',
+  '5_Ganjil_mulok_prota': 'https://docs.google.com/document/d/1E7Z0ijrO-yRWq7a5NaSHG9x6gEm1U5SP/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 5. PROMES (Kelas 5 Ganjil)
+  '5_Ganjil_ipas_promes': '',
+  '5_Ganjil_mtk_promes': '',
+  '5_Ganjil_bindo_promes': '',
+  '5_Ganjil_pkn_promes': '',
+  '5_Ganjil_seni_promes': '',
+  '5_Ganjil_pjok_promes': '',
+  '5_Ganjil_agama_promes': '',
+  '5_Ganjil_bing_promes': '',
+  '5_Ganjil_mulok_promes': 'https://docs.google.com/document/d/10ll4REqUfbH88LGWnWWtXYhnBs9Ml6qz/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      
+      '5_Ganjil_ipas_kktp': '',
+      '5_Ganjil_mtk_kktp': '',
+      '5_Ganjil_bindo_kktp': '',
+      '5_Ganjil_pkn_kktp': '',
+      '5_Ganjil_seni_kktp': '',
+      '5_Ganjil_pjok_kktp': '',
+      '5_Ganjil_agama_kktp': '',
+      '5_Ganjil_bing_kktp': '',
+      '5_Ganjil_mulok_kktp': 'https://docs.google.com/document/d/1ZuK_EJoieJsgxxGAvtZSPBzPAA4EYXCa/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      
+      
+      '5_Ganjil_ipas_kisikisi': '',
+      '5_Ganjil_mtk_kisikisi': '',
+      '5_Ganjil_bindo_kisikisi': 'https://docs.google.com/document/d/1arQFcuXXqn3zP_MuOMBvb3Q0ypzRN4wg/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '5_Ganjil_pkn_kisikisi': '',
+      '5_Ganjil_seni_kisikisi': '',
+      '5_Ganjil_pjok_kisikisi': '',
+      '5_Ganjil_agama_kisikisi': '',
+      '5_Ganjil_bing_kisikisi': 'https://docs.google.com/document/d/1p-cq93ImHh_yjcdZw6Eyybv_6p-sx4qv/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '5_Ganjil_mulok_kisikisi': '',
+      
+      '5_Ganjil_ipas_lkpd': '',
+      '5_Ganjil_mtk_lkpd': '',
+      '5_Ganjil_bindo_lkpd': '',
+      '5_Ganjil_pkn_lkpd': '',
+      '5_Ganjil_seni_lkpd': '',
+      '5_Ganjil_pjok_lkpd': '',
+      '5_Ganjil_agama_lkpd': '',
+      '5_Ganjil_bing_lkpd': '',
+      '5_Ganjil_mulok_lkpd': '',
+
+      '5_Ganjil_ipas_formatif': '',
+      '5_Ganjil_mtk_formatif': '',
+      '5_Ganjil_bindo_formatif': '',
+      '5_Ganjil_pkn_formatif': '',
+      '5_Ganjil_seni_formatif': '',
+      '5_Ganjil_pjok_formatif': '',
+      '5_Ganjil_agama_formatif': '',
+      '5_Ganjil_bing_formatif': '',
+      '5_Ganjil_mulok_formatif': '',
+
+      '5_Ganjil_ipas_sumatif': 'https://docs.google.com/document/d/1IdyA2g4cA3RH4Z5iRDnGZfeVPZRg8S1_/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '5_Ganjil_mtk_sumatif': 'https://docs.google.com/document/d/1srYN8Y9ZwzER2_3MmuiDm0hqfTy83y9m/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '5_Ganjil_bindo_sumatif': 'https://docs.google.com/document/d/1F2IOQzWz8Vg7PFLzJEUB2t4XN18wjvRl/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '5_Ganjil_pkn_sumatif': 'https://docs.google.com/document/d/1DpQX6RwmzMjvcD3PYS7PRL2WEIOTKfbC/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '5_Ganjil_seni_sumatif': 'https://docs.google.com/document/d/12VWjgTG52CHtasiOhZ0h7O80rwjrt14O/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '5_Ganjil_pjok_sumatif': 'https://docs.google.com/document/d/1jwUYAVf-_yR60qcaYLr8POriMUtO-m_v/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '5_Ganjil_agama_sumatif': 'https://docs.google.com/document/d/1zb5ZZHRsvcfVsgAiuOGyutdmEshZc8Ov/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '5_Ganjil_bing_sumatif': 'https://docs.google.com/document/d/1P5ET3ocFwdU9BgfSD_wyT3kbdwQC6zhT/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '5_Ganjil_mulok_sumatif': 'https://docs.google.com/document/d/1hndmcEoG3ScyICOpaNv6rkqyYRWd2Vku/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      // --- Semester Genap ---
+      '5_Genap_ipas_modul': 'https://drive.google.com/file/d/1dbx52hvQSAB8WOsuZEhNjoQu3KzzSzrh/view?usp=sharing',
+      '5_Genap_mtk_modul': 'https://drive.google.com/file/d/1vlLGl88iIYQKt-rAyZ3GKZ2lPoa7vWPv/view?usp=sharing',
+      '5_Genap_bindo_modul': 'https://drive.google.com/file/d/1ZeZQbhF5Fre5Nn1dpu9BBp9sk-Fzb2_i/view?usp=sharing',
+      '5_Genap_pkn_modul': 'https://drive.google.com/file/d/1cRYAprNIX8j2OYWXMXwOsILIGV3FLX8t/view?usp=sharing',
+      '5_Genap_seni_modul': '',
+      '5_Genap_pjok_modul': 'https://drive.google.com/file/d/1sPPQeyjWVfZ_EEQQEQ5iEoG9-vI5EcMI/view?usp=sharing',
+      '5_Genap_agama_modul': 'https://drive.google.com/drive/folders/1G0KCbsEkUEWc22QPU3wb5dYLWGYZGffK?usp=sharing',
+      '5_Genap_bing_modul': 'https://drive.google.com/file/d/1OUGWsJweYcijSGJ4Yhy-f5QB6-s66ldM/view?usp=sharing',
+      '5_Genap_mulok_modul': 'https://docs.google.com/document/d/1_0sndiTJqBVw2MWLm-j1fK-3x9tlDuUr/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      '5_Genap_ipas_cp': '',
+      '5_Genap_mtk_cp': '',
+      '5_Genap_bindo_cp': '',
+      '5_Genap_pkn_cp': '',
+      '5_Genap_seni_cp': '',
+      '5_Genap_pjok_cp': '',
+      '5_Genap_agama_cp': '',
+      '5_Genap_bing_cp': '',
+      '5_Genap_mulok_cp': '',
+
+      '5_Genap_ipas_atp': '',
+  '5_Genap_mtk_atp': '',
+  '5_Genap_bindo_atp': '',
+  '5_Genap_pkn_atp': '',
+  '5_Genap_seni_atp': '',
+  '5_Genap_pjok_atp': '',
+  '5_Genap_agama_atp': '',
+  '5_Genap_bing_atp': '',
+  '5_Genap_mulok_atp': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 4. PROTA (Kelas 5 Genap)
+  '5_Genap_ipas_prota': '',
+  '5_Genap_mtk_prota': '',
+  '5_Genap_bindo_prota': '',
+  '5_Genap_pkn_prota': '',
+  '5_Genap_seni_prota': '',
+  '5_Genap_pjok_prota': '',
+  '5_Genap_agama_prota': '',
+  '5_Genap_bing_prota': '',
+  '5_Genap_mulok_prota': 'https://docs.google.com/document/d/1IR6gblgPxZfD1QLvkA6iod-P7PJV9DCq/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 5. PROMES (Kelas 5 Genap)
+  '5_Genap_ipas_promes': '',
+  '5_Genap_mtk_promes': '',
+  '5_Genap_bindo_promes': '',
+  '5_Genap_pkn_promes': '',
+  '5_Genap_seni_promes': '',
+  '5_Genap_pjok_promes': '',
+  '5_Genap_agama_promes': '',
+  '5_Genap_bing_promes': '',
+  '5_Genap_mulok_promes': 'https://docs.google.com/document/d/1IR6gblgPxZfD1QLvkA6iod-P7PJV9DCq/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 6. KKTP (Kelas 5 Genap)
+  '5_Genap_ipas_kktp': '',
+  '5_Genap_mtk_kktp': '',
+  '5_Genap_bindo_kktp': '',
+  '5_Genap_pkn_kktp': '',
+  '5_Genap_seni_kktp': '',
+  '5_Genap_pjok_kktp': '',
+  '5_Genap_agama_kktp': '',
+  '5_Genap_bing_kktp': '',
+  '5_Genap_mulok_kktp': '',
+
+  // 7. KISI-KISI (Kelas 5 Genap)
+  '5_Genap_ipas_kisikisi': '',
+  '5_Genap_mtk_kisikisi': '',
+  '5_Genap_bindo_kisikisi': '',
+  '5_Genap_pkn_kisikisi': '',
+  '5_Genap_seni_kisikisi': '',
+  '5_Genap_pjok_kisikisi': '',
+  '5_Genap_agama_kisikisi': '',
+  '5_Genap_bing_kisikisi': '',
+  '5_Genap_mulok_kisikisi': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 8. LKPD (Kelas 5 Genap)
+  '5_Genap_ipas_lkpd': '',
+  '5_Genap_mtk_lkpd': '',
+  '5_Genap_bindo_lkpd': '',
+  '5_Genap_pkn_lkpd': '',
+  '5_Genap_seni_lkpd': '',
+  '5_Genap_pjok_lkpd': '',
+  '5_Genap_agama_lkpd': '',
+  '5_Genap_bing_lkpd': '',
+  '5_Genap_mulok_lkpd': '',
+
+  // 9. FORMATIF (Kelas 5 Genap)
+  '5_Genap_ipas_formatif': '',
+  '5_Genap_mtk_formatif': '',
+  '5_Genap_bindo_formatif': '',
+  '5_Genap_pkn_formatif': '',
+  '5_Genap_seni_formatif': '',
+  '5_Genap_pjok_formatif': '',
+  '5_Genap_agama_formatif': '',
+  '5_Genap_bing_formatif': '',
+  '5_Genap_mulok_formatif': '',
+
+  // 10. SUMATIF (Kelas 5 Genap)
+  '5_Genap_ipas_sumatif': 'https://docs.google.com/document/d/1nZ--McorPGC7pjeXwIXO4nlFg7d8HDO-/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '5_Genap_mtk_sumatif': 'https://docs.google.com/document/d/1LPi2yOyHmxuswNPhmY4wA5st-KR_Ii1W/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '5_Genap_bindo_sumatif': 'https://docs.google.com/document/d/1CSUcB_jTYJWLak7j14Im7S3K0bBsQR4c/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '5_Genap_pkn_sumatif': 'https://docs.google.com/document/d/1nTHZ792BeTGVjLwaLQepbFtJnDpr-wzs/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '5_Genap_seni_sumatif': 'https://docs.google.com/document/d/1YTGcWDlL-h-bozq17_-O-z9jssbeRFyZ/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '5_Genap_pjok_sumatif': 'https://docs.google.com/document/d/1xckr3bO66Gi-VvpevOstFZBIpjqU9yt4/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '5_Genap_agama_sumatif': 'https://docs.google.com/document/d/1nAyT7e2kgyeZZQBfOgsSNfJlFk3eO1UB/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '5_Genap_bing_sumatif': 'https://docs.google.com/document/d/1ovCscN93Rw6zmXt4sMSY6U3hJ0ib6t3n/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '5_Genap_mulok_sumatif': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+
+
+      // ==================== KELAS 6 ====================
+      // --- Semester Ganjil ---
+      '6_Ganjil_ipas_modul': 'https://docs.google.com/document/d/1PmQ3W7d3WL5NxMvuL8JBCNEWAZ2W8YxG/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_mtk_modul': 'https://docs.google.com/document/d/1K6REjpRSd0KQBYxijdkI7AHLnQhyIy7s/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_bindo_modul': 'https://docs.google.com/document/d/1HUnfa7ZcMVwdKCyYEl548XM6rMqvTOlA/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_pkn_modul': 'https://docs.google.com/document/d/1mNSjiSQhtVizID20LQqRBZF19dOPfZxV/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_seni_modul': '',
+      '6_Ganjil_pjok_modul': 'https://docs.google.com/document/d/12tqlLi0AOuJHGBhSexwbqy_K9knCfYTh/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_agama_modul': 'https://drive.google.com/drive/folders/1v9ltdI72AJqtcDIUNzgIshGQfHOV4nYJ?usp=sharing',
+      '6_Ganjil_bing_modul': 'https://docs.google.com/document/d/1_lI4pCfpsS07ErTGIOTfbGUoyjklSmJM/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_mulok_modul': 'https://docs.google.com/document/d/1v8JiaV_YuzpNp-clRgwntmlaY36YF-gY/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+       '6_Ganjil_ipas_cp': '',
+  '6_Ganjil_mtk_cp': '',
+  '6_Ganjil_bindo_cp': '',
+  '6_Ganjil_pkn_cp': '',
+  '6_Ganjil_seni_cp': '',
+  '6_Ganjil_pjok_cp': '',
+  '6_Ganjil_agama_cp': '',
+  '6_Ganjil_bing_cp': '',
+  '6_Ganjil_mulok_cp': 'https://docs.google.com/document/d/14HR9z0Melymaxx0goTpEw241pGujrYEY/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 3. ATP (Kelas 6 Ganjil)
+  '6_Ganjil_ipas_atp': '',
+  '6_Ganjil_mtk_atp': '',
+  '6_Ganjil_bindo_atp': '',
+  '6_Ganjil_pkn_atp': '',
+  '6_Ganjil_seni_atp': '',
+  '6_Ganjil_pjok_atp': '',
+  '6_Ganjil_agama_atp': '',
+  '6_Ganjil_bing_atp': '',
+  '6_Ganjil_mulok_atp': 'https://docs.google.com/document/d/1sHDudLlcBlAkB7h5iRHXK8fJo840FSSE/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 4. PROTA (Kelas 6 Ganjil)
+  '6_Ganjil_ipas_prota': '',
+  '6_Ganjil_mtk_prota': '',
+  '6_Ganjil_bindo_prota': '',
+  '6_Ganjil_pkn_prota': '',
+  '6_Ganjil_seni_prota': '',
+  '6_Ganjil_pjok_prota': '',
+  '6_Ganjil_agama_prota': '',
+  '6_Ganjil_bing_prota': '',
+  '6_Ganjil_mulok_prota': 'https://docs.google.com/document/d/1E7Z0ijrO-yRWq7a5NaSHG9x6gEm1U5SP/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 5. PROMES (Kelas 6 Ganjil)
+  '6_Ganjil_ipas_promes': '',
+  '6_Ganjil_mtk_promes': '',
+  '6_Ganjil_bindo_promes': '',
+  '6_Ganjil_pkn_promes': '',
+  '6_Ganjil_seni_promes': '',
+  '6_Ganjil_pjok_promes': '',
+  '6_Ganjil_agama_promes': '',
+  '6_Ganjil_bing_promes': '',
+  '6_Ganjil_mulok_promes': 'https://docs.google.com/document/d/10ll4REqUfbH88LGWnWWtXYhnBs9Ml6qz/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+
+      '6_Ganjil_ipas_kktp': '',
+      '6_Ganjil_mtk_kktp': '',
+      '6_Ganjil_bindo_kktp': '',
+      '6_Ganjil_pkn_kktp': '',
+      '6_Ganjil_seni_kktp': '',
+      '6_Ganjil_pjok_kktp': '',
+      '6_Ganjil_agama_kktp': '',
+      '6_Ganjil_bing_kktp': '',
+      '6_Ganjil_mulok_kktp': 'https://docs.google.com/document/d/1ZuK_EJoieJsgxxGAvtZSPBzPAA4EYXCa/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      
+      
+      '6_Ganjil_ipas_kisikisi': '',
+      '6_Ganjil_mtk_kisikisi': 'https://docs.google.com/document/d/16sZi66dzRpB2qEFZk4GOl-zfaiV46zU7/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_bindo_kisikisi': '',
+      '6_Ganjil_pkn_kisikisi': '',
+      '6_Ganjil_seni_kisikisi': '',
+      '6_Ganjil_pjok_kisikisi': '',
+      '6_Ganjil_agama_kisikisi': '',
+      '6_Ganjil_bing_kisikisi': 'https://docs.google.com/document/d/1Bxbb-77FgEtHjEZCKn3OdQe1qvY86KB5/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_mulok_kisikisi': '',
+      
+      '6_Ganjil_ipas_lkpd': '',
+      '6_Ganjil_mtk_lkpd': '',
+      '6_Ganjil_bindo_lkpd': '',
+      '6_Ganjil_pkn_lkpd': '',
+      '6_Ganjil_seni_lkpd': '',
+      '6_Ganjil_pjok_lkpd': '',
+      '6_Ganjil_agama_lkpd': '',
+      '6_Ganjil_bing_lkpd': '',
+      '6_Ganjil_mulok_lkpd': '',
+
+      '6_Ganjil_ipas_formatif': '',
+      '6_Ganjil_mtk_formatif': '',
+      '6_Ganjil_bindo_formatif': '',
+      '6_Ganjil_pkn_formatif': '',
+      '6_Ganjil_seni_formatif': '',
+      '6_Ganjil_pjok_formatif': '',
+      '6_Ganjil_agama_formatif': '',
+      '6_Ganjil_bing_formatif': '',
+      '6_Ganjil_mulok_formatif': '',
+
+      '6_Ganjil_ipas_sumatif': 'https://docs.google.com/document/d/1DrXkcNuEebnpt5VXnPkbQKn1BFtbBUbn/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_mtk_sumatif': 'https://docs.google.com/document/d/1QmqX-NXkUDSVVLLgHdK1_k_oYgRQW4Kv/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_bindo_sumatif': 'https://docs.google.com/document/d/1M-CKjISv2SwMYbJwoNh-ebP-WgoP34Nh/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_pkn_sumatif': 'https://docs.google.com/document/d/1oBgHJ2ErtgSMJpjkFFFVHQe-w8t063UY/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_seni_sumatif': 'https://docs.google.com/document/d/15sClif8jJD5kJ9MPg0ObgfFpCpgiKuP5/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_pjok_sumatif': 'https://docs.google.com/document/d/12fSg4X_zJm0cEa40c_dTvIyTB6KIanHl/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_agama_sumatif': 'https://docs.google.com/document/d/1ZXYWTHhEfsbyvIVotW0L31RFSdC5ha4E/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_bing_sumatif': 'https://docs.google.com/document/d/1yPtiBDNYaoYvOcHUDF1OE2KcH2JHovsn/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Ganjil_mulok_sumatif': 'https://docs.google.com/document/d/1x20LZy6nisAqKASi0YC9lsEdxJpU1JZR/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+      // --- Semester Genap ---
+      '6_Genap_ipas_modul': 'https://docs.google.com/document/d/1OAA_7NN4EDgZsLl7GXn7lFQ77qNrRqDD/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Genap_mtk_modul': 'https://docs.google.com/document/d/1rWM12LHigO_dezcX2EsIfJMi2271FkZZ/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Genap_bindo_modul': 'https://docs.google.com/document/d/1GRrS9nAsVBRetrBWNTR7QelmZeDq06tJ/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Genap_pkn_modul': 'https://docs.google.com/document/d/14LCIbP7vrh-FLCmWxVKz41b64bjg8U0T/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Genap_seni_modul': '',
+      '6_Genap_pjok_modul': 'https://docs.google.com/document/d/1g18vFmvVzXVirXhQZxkcgSujhYnX5kF9/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Genap_agama_modul': 'https://drive.google.com/drive/folders/1uaLtjrWX_1z7f8kIN_1vVTm5jE8AYScZ?usp=sharing',
+      '6_Genap_bing_modul': 'https://docs.google.com/document/d/1-MdizDAtqFhm2LsvSFPn6AYIdbIdctt8/edit?usp=sharing&ouid=116319323312011401417&rtpof=true&sd=true',
+      '6_Genap_mulok_modul': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+        '6_Genap_ipas_cp': '',
+  '6_Genap_mtk_cp': '',
+  '6_Genap_bindo_cp': '',
+  '6_Genap_pkn_cp': '',
+  '6_Genap_seni_cp': '',
+  '6_Genap_pjok_cp': '',
+  '6_Genap_agama_cp': '',
+  '6_Genap_bing_cp': '',
+  '6_Genap_mulok_cp': '',
+
+  // 3. ATP (Kelas 6 Genap)
+  '6_Genap_ipas_atp': '',
+  '6_Genap_mtk_atp': '',
+  '6_Genap_bindo_atp': '',
+  '6_Genap_pkn_atp': '',
+  '6_Genap_seni_atp': '',
+  '6_Genap_pjok_atp': '',
+  '6_Genap_agama_atp': '',
+  '6_Genap_bing_atp': '',
+  '6_Genap_mulok_atp': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 4. PROTA (Kelas 6 Genap)
+  '6_Genap_ipas_prota': '',
+  '6_Genap_mtk_prota': '',
+  '6_Genap_bindo_prota': '',
+  '6_Genap_pkn_prota': '',
+  '6_Genap_seni_prota': '',
+  '6_Genap_pjok_prota': '',
+  '6_Genap_agama_prota': '',
+  '6_Genap_bing_prota': '',
+  '6_Genap_mulok_prota': 'https://docs.google.com/document/d/1IR6gblgPxZfD1QLvkA6iod-P7PJV9DCq/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 5. PROMES (Kelas 6 Genap)
+  '6_Genap_ipas_promes': '',
+  '6_Genap_mtk_promes': '',
+  '6_Genap_bindo_promes': '',
+  '6_Genap_pkn_promes': '',
+  '6_Genap_seni_promes': '',
+  '6_Genap_pjok_promes': '',
+  '6_Genap_agama_promes': '',
+  '6_Genap_bing_promes': '',
+  '6_Genap_mulok_promes': 'https://docs.google.com/document/d/1IR6gblgPxZfD1QLvkA6iod-P7PJV9DCq/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 6. KKTP (Kelas 6 Genap)
+  '6_Genap_ipas_kktp': '',
+  '6_Genap_mtk_kktp': '',
+  '6_Genap_bindo_kktp': '',
+  '6_Genap_pkn_kktp': '',
+  '6_Genap_seni_kktp': '',
+  '6_Genap_pjok_kktp': '',
+  '6_Genap_agama_kktp': '',
+  '6_Genap_bing_kktp': '',
+  '6_Genap_mulok_kktp': '',
+
+  // 7. KISI-KISI (Kelas 6 Genap)
+  '6_Genap_ipas_kisikisi': '',
+  '6_Genap_mtk_kisikisi': '',
+  '6_Genap_bindo_kisikisi': '',
+  '6_Genap_pkn_kisikisi': '',
+  '6_Genap_seni_kisikisi': '',
+  '6_Genap_pjok_kisikisi': '',
+  '6_Genap_agama_kisikisi': '',
+  '6_Genap_bing_kisikisi': '',
+  '6_Genap_mulok_kisikisi': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+
+  // 8. LKPD (Kelas 6 Genap)
+  '6_Genap_ipas_lkpd': '',
+  '6_Genap_mtk_lkpd': '',
+  '6_Genap_bindo_lkpd': '',
+  '6_Genap_pkn_lkpd': '',
+  '6_Genap_seni_lkpd': '',
+  '6_Genap_pjok_lkpd': '',
+  '6_Genap_agama_lkpd': '',
+  '6_Genap_bing_lkpd': '',
+  '6_Genap_mulok_lkpd': '',
+
+  // 9. FORMATIF (Kelas 6 Genap)
+  '6_Genap_ipas_formatif': '',
+  '6_Genap_mtk_formatif': '',
+  '6_Genap_bindo_formatif': '',
+  '6_Genap_pkn_formatif': '',
+  '6_Genap_seni_formatif': '',
+  '6_Genap_pjok_formatif': '',
+  '6_Genap_agama_formatif': '',
+  '6_Genap_bing_formatif': '',
+  '6_Genap_mulok_formatif': '',
+
+  // 10. SUMATIF (Kelas 6 Genap)
+  '6_Genap_ipas_sumatif': 'https://docs.google.com/document/d/1cD054l6LOTt8enQnd9Y0DqAUnnwwVqz1/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '6_Genap_mtk_sumatif': 'https://docs.google.com/document/d/1IUIeIIEVDHLsBy7tTIxGgDrR0OhdkloB/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '6_Genap_bindo_sumatif': 'https://docs.google.com/document/d/1lpxLOZIcyeH4_8hhXtsRZtOOO1oVaHvp/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '6_Genap_pkn_sumatif': 'https://docs.google.com/document/d/1cW1VtnlIFlI8pWLL28B7bTzFKY3mkGMH/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '6_Genap_seni_sumatif': 'https://docs.google.com/document/d/1FQPk5uUDKhSCzQ9N1m0X-W6_n544QJJJ/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '6_Genap_pjok_sumatif': 'https://docs.google.com/document/d/1bdcYoyovMuNd2pQ9IhKGRE5Eg1a6uaO8/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '6_Genap_agama_sumatif': 'https://docs.google.com/document/d/1UAm-3C9SICOsOKW2IZIbHblOjJ2r6kM7/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '6_Genap_bing_sumatif': 'https://docs.google.com/document/d/1JDDLcnY25zu3d6yViW63hfVdmjiYx1cU/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true',
+  '6_Genap_mulok_sumatif': 'https://docs.google.com/document/d/1cc5htbQXO65LwLi_kybOa1jdeQKYSTIf/edit?usp=drive_link&ouid=116319323312011401417&rtpof=true&sd=true'
+      
+     }
+  };
+  function getGDriveUrl(kelas, semester, mapel, doc) {
+    const kunciLengkap = kelas + '_' + semester + '_' + mapel + '_' + doc;
+    const kunciMapelDoc = kelas + '_' + mapel + '_' + doc;
+
+    if (linkGoogleDrive.spesifik[kunciLengkap] && linkGoogleDrive.spesifik[kunciLengkap].trim() !== '') {
+      return linkGoogleDrive.spesifik[kunciLengkap].trim();
+    }
+    if (linkGoogleDrive.spesifik[kunciMapelDoc] && linkGoogleDrive.spesifik[kunciMapelDoc].trim() !== '') {
+      return linkGoogleDrive.spesifik[kunciMapelDoc].trim();
+    }
+    if (linkGoogleDrive.defaultPerKelas[kelas] && linkGoogleDrive.defaultPerKelas[kelas].trim() !== '') {
+      return linkGoogleDrive.defaultPerKelas[kelas].trim();
+    }
+    if (linkGoogleDrive.folderUtama && linkGoogleDrive.folderUtama.trim() !== '') {
+      return linkGoogleDrive.folderUtama.trim();
+    }
+    return '';
+  }
+
+  const materiDatabase = {
+    ipas: {
+      1: { Ganjil: 'Pengenalan Anggota Tubuh dan Panca Indra', Genap: 'Benda di Sekitar Kita dan Perubahan Cuaca' },
+      2: { Ganjil: 'Bagian Tubuh Hewan dan Tumbuhan Sekitar', Genap: 'Sumber Energi dan Kegunaannya Sehari-hari' },
+      3: { Ganjil: 'Mari Kenali Hewan di Sekitar Kita & Siklus Hidup', Genap: 'Bentang Alam Indonesia dan Kekayaan Budaya Daerah' },
+      4: { Ganjil: 'Tumbuhan Sumber Kehidupan & Wujud Zat', Genap: 'Gaya di Sekitar Kita dan Keragaman Budaya Konawe' },
+      5: { Ganjil: 'Cahaya, Bunyi & Harmoni dalam Ekosistem', Genap: 'Bagaimana Kita Hidup & Kondisi Geografis Indonesia' },
+      6: { Ganjil: 'Bagaimana Tubuh Bergerak & Cerita Indonesia Kita', Genap: 'Menjelajahi Bumi Antariksa & Kelestarian Lingkungan' }
+    },
+    mtk: {
+      1: { Ganjil: 'Bilangan Cacah sampai 20 & Penjumlahan Dasar', Genap: 'Pengukuran Tidak Baku & Bangun Datar Sederhana' },
+      2: { Ganjil: 'Bilangan Cacah sampai 100 & Nilai Tempat', Genap: 'Pengukuran Waktu, Panjang, Berat & Pecahan Dasar' },
+      3: { Ganjil: 'Bilangan Cacah sampai 1.000 & Operasi Campuran', Genap: 'Luas Keliling Bangun Datar & Penyajian Data' },
+      4: { Ganjil: 'Bilangan Cacah sampai 10.000, Faktor & Pecahan', Genap: 'Pengukuran Sudut, Bangun Datar & Piktogram' },
+      5: { Ganjil: 'Bilangan sampai 100.000, KPK FPB & Pecahan', Genap: 'Bangun Ruang Kubus Balok, Skala & Analisis Data' },
+      6: { Ganjil: 'Pecahan Desimal & Rasio Perbandingan', Genap: 'Bangun Ruang Gabungan, Peluang & Rata-Rata Data' }
+    },
+    bindo: {
+      1: { Ganjil: 'Bunyi Apa? Mengenal Huruf & Suku Kata', Genap: 'Teman Baru dan Berbagi Cerita Pengalaman' },
+      2: { Ganjil: 'Mengenal Perasaan dan Menjaga Kesehatan Diri', Genap: 'Berhati-hati di Mana Saja dan Keluargaku Unik' },
+      3: { Ganjil: 'Ayo Main! Teks Narasi & Kalimat Efektif', Genap: 'Kawan Seiring dan Pengembaraan di Sekitar' },
+      4: { Ganjil: 'Sudah Besar: Kalimat Transitif & Teks Informatif', Genap: 'Bertukar atau Membayar: Teks Prosedur & Puisi' },
+      5: { Ganjil: 'Aku yang Unik: Kata Sifat & Teks Deskripsi', Genap: 'Cinta Indonesia: Teks Eksplanasi & Surat Resmi' },
+      6: { Ganjil: 'Bangga Menjadi Anak Indonesia: Teks Pidato', Genap: 'Anak-Anak Mengubah Dunia: Biografi & Argumentasi' }
+    },
+    pkn: {
+      1: { Ganjil: 'Aku Cinta Pancasila: Simbol dan Sila Pancasila', Genap: 'Aku Anak yang Patuh Aturan di Rumah dan Sekolah' },
+      2: { Ganjil: 'Pancasila Dasar Negaraku dalam Keluarga', Genap: 'Menaati Aturan Masyarakat dan Keragaman Teman' },
+      3: { Ganjil: 'Aku Anak Indonesia: Identitas Diri & Budaya', Genap: 'Aku dan Lingkunganku: Hak dan Kewajiban' },
+      4: { Ganjil: 'Pancasila sebagai Nilai Kehidupan & Norma', Genap: 'Membangun Jati Diri dalam Kebinekaan NKRI' },
+      5: { Ganjil: 'Pancasila dalam Kehidupanku & Norma Masyarakat', Genap: 'Keragaman Budaya Indonesiaku dan Lingkunganku' },
+      6: { Ganjil: 'Mengamalkan Pancasila dalam Kehidupan Sehari-hari', Genap: 'Mengenal Norma, Hak, Kewajiban & Persatuan' }
+    },
+    seni: {
+      1: { Ganjil: 'Seni di Sekitarku: Garis, Bentuk & Warna Dasar', Genap: 'Membuat Karya Cetak dan Kolase Bahan Alam' },
+      2: { Ganjil: 'Melihat Warna & Eksplorasi Garis Lengkung', Genap: 'Membentuk Karya Tiga Dimensi dari Plastisin' },
+      3: { Ganjil: 'Eksplorasi Garis, Bidang & Warna Primer Sekunder', Genap: 'Membuat Karya Dekoratif Motif Anyaman Tradisional' },
+      4: { Ganjil: 'Menggambar Sketsa Rumah & Daur Ulang Plastik', Genap: 'Membuat Ragam Hias Nusantara & Cetak Grafis' },
+      5: { Ganjil: 'Unsur Prinsip Seni Rupa & Menggambar Ekspresif', Genap: 'Karya Anyaman Khas Sulawesi Tenggara & Makrame' },
+      6: { Ganjil: 'Menggambar Perspektif & Ragam Hias Konawe', Genap: 'Pameran Karya Seni Rupa & Kriya Daur Ulang' }
+    },
+    pjok: {
+      1: { Ganjil: 'Pola Gerak Dasar Lokomotor (Jalan, Lari, Lompat)', Genap: 'Senam Lantai Dasar & Kebersihan Diri' },
+      2: { Ganjil: 'Gerak Non-Lokomotor & Manipulatif Bola Kecil', Genap: 'Gerak Berirama Sederhana & Kebersihan Lingkungan' },
+      3: { Ganjil: 'Kombinasi Gerak Permainan Bola Besar & Kecil', Genap: 'Aktivitas Kebugaran Jasmani & Pencegahan Cedera' },
+      4: { Ganjil: 'Permainan Tradisional & Atletik Dasar', Genap: 'Senam Ketangkasan & Pola Hidup Sehat' },
+      5: { Ganjil: 'Variasi Gerak Permainan Bola Besar & Bela Diri', Genap: 'Latihan Daya Tahan Jantung & Bahaya Rokok/Napza' },
+      6: { Ganjil: 'Permainan Invasi, Net & Lapangan', Genap: 'Kebugaran Jasmani Lanjutan & Kesehatan Reproduksi' }
+    },
+    agama: {
+      1: { Ganjil: 'Mengenal Huruf Hijaiyah/Kitab & Rukun Iman', Genap: 'Perilaku Terpuji: Hormat kepada Orang Tua' },
+      2: { Ganjil: 'Membaca Surat Pendek/Doa & Sikap Jujur', Genap: 'Tata Cara Ibadah Dasar & Hidup Bersih Sehat' },
+      3: { Ganjil: 'Sifat Terpuji, Mandiri & Berbakti pada Guru', Genap: 'Makna Ibadah Harian & Kisah Keteladanan' },
+      4: { Ganjil: 'Indahnya Saling Menghargai dalam Keragaman', Genap: 'Tanggung Jawab Umat & Keteladanan Tokoh' },
+      5: { Ganjil: 'Menyayangi Sesama & Hidup Lapang Berbagi', Genap: 'Indahnya Persaudaraan & Ibadah Sosial' },
+      6: { Ganjil: 'Ayat/Surat tentang Toleransi & Kepedulian', Genap: 'Mengamalkan Kejujuran, Tanggung Jawab & Kepemimpinan' }
+    },
+    bing: {
+      1: { Ganjil: 'Greetings, Numbers 1-10, and Colors', Genap: 'My Family, Fruits, and Animals Around Us' },
+      2: { Ganjil: 'Do You Like Apples? and My Classroom', Genap: 'Where Is My Pencil? and Numbers 11-20' },
+      3: { Ganjil: 'I Like Mi Goreng and Days of the Week', Genap: 'Is It a Canteen? and Telling Time' },
+      4: { Ganjil: 'What Are You Doing? and Numbers 50-100', Genap: 'Be on Time! and Transportation' },
+      5: { Ganjil: 'What a Delicious Bakso! and Parts of Body', Genap: 'How Tall Are You? and Months of the Year' },
+      6: { Ganjil: 'I Studied Last Night (Past Tense) & Holidays', Genap: 'I Will Go to Konawe (Future Tense) & Jobs' }
+    },
+    mulok: {
+      1: { Ganjil: 'Kosakata Bahasa Tolaki: Anggota Tubuh & Sapaan (Tabea)', Genap: 'Nama Hewan dan Tumbuhan dalam Bahasa Tolaki' },
+      2: { Ganjil: 'Angka (1-20) & Anggota Keluarga Bahasa Tolaki', Genap: 'Ungkapan Sopan Santun (Kohanu) Sehari-hari' },
+      3: { Ganjil: 'Percakapan Sederhana Bahasa Tolaki di Sekolah', Genap: 'Permainan Tradisional Tolaki (Metule, Mekadaro)' },
+      4: { Ganjil: 'Pelafalan Tepat Bahasa Tolaki & Cerita Rakyat Konawe', Genap: 'Makanan Khas Tolaki (Sinonggi, Kabuto)' },
+      5: { Ganjil: 'Ungkapan Adat (Mosehe, Kalosara) Suku Tolaki', Genap: 'Membaca & Menulis Cerita Pendek Bahasa Tolaki' },
+      6: { Ganjil: 'Pidato Singkat & Sastra Lisan Tolaki (Taenango)', Genap: 'Pelestarian Budaya Adat Tolaki Kabupaten Konawe' }
+    }
+  };
+  let state = { kelas: 1, semester: 'Ganjil', mapel: 'ipas', doc: 'modul' };
+
+  function getFase(k) { return k <= 2 ? 'Fase A' : (k <= 4 ? 'Fase B' : 'Fase C'); }
+
+  function initUI() {
+    const kp = document.getElementById('kelasPills');
+    for (let i = 1; i <= 6; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pill' + (i === state.kelas ? ' active' : '');
+      btn.textContent = 'Kelas ' + i;
+      btn.onclick = () => {
+        state.kelas = i;
+        document.querySelectorAll('#kelasPills .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderMapelGrid();
+        renderAction();
+      };
+      kp.appendChild(btn);
+    }
+
+    const dt = document.getElementById('docTabs');
+    jenisDokumen.forEach(d => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tab-btn' + (d.id === state.doc ? ' active' : '');
+      btn.textContent = d.label;
+      btn.onclick = () => {
+        state.doc = d.id;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderAction();
+      };
+      dt.appendChild(btn);
+    });
+
+    renderMapelGrid();
+    renderAction();
+  }
+
+  function setSemester(sem, el) {
+    state.semester = sem;
+    document.querySelectorAll('#semesterPills .pill').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    renderMapelGrid();
+    renderAction();
+  }
+
+  function renderMapelGrid() {
+    const grid = document.getElementById('mapelGrid');
+    grid.innerHTML = '';
+    daftarMapel.forEach(m => {
+      const materi = materiDatabase[m.id][state.kelas][state.semester];
+      const div = document.createElement('div');
+      div.className = 'mapel-btn' + (m.id === state.mapel ? ' active' : '');
+      div.innerHTML = '<h3>' + m.nama + '</h3><span>' + materi + '</span>';
+      div.onclick = () => { state.mapel = m.id; renderMapelGrid(); renderAction(); };
+      grid.appendChild(div);
+    });
+  }
+
+  function renderAction() {
+    const absenTitle = document.getElementById('absenTitle');
+    const absenBtn = document.getElementById('absenLinkBtn');
+    const urlAbsen = (linkGoogleDrive.absenPerKelas[state.kelas] || '').trim();
+
+    absenTitle.innerHTML = '&#128203; Daftar Hadir / Absen Murid Kelas ' + state.kelas;
+    if (urlAbsen !== '') {
+      absenBtn.href = urlAbsen;
+      absenBtn.classList.remove('disabled');
+      absenBtn.innerHTML = '&#128229; Unduh Absen Kelas ' + state.kelas;
+    } else {
+      absenBtn.href = '#';
+      absenBtn.classList.add('disabled');
+      absenBtn.innerHTML = '&#128229; Link Absen Belum Diisi';
+    }
+
+    const mapelObj = daftarMapel.find(m => m.id === state.mapel);
+    const docObj = jenisDokumen.find(d => d.id === state.doc);
+    const gdriveUrl = getGDriveUrl(state.kelas, state.semester, state.mapel, state.doc);
+
+    const box = document.getElementById('gdriveBox');
+    const btn = document.getElementById('gdriveLinkBtn');
+
+    document.getElementById('gdriveTitle').textContent = docObj.label;
+    document.getElementById('gdriveSubtitle').textContent = 'Kelas ' + state.kelas + ' (' + getFase(state.kelas) + ') • Semester ' + state.semester + ' • ' + mapelObj.nama;
+
+    if (gdriveUrl !== '') {
+      box.classList.remove('empty');
+      btn.classList.remove('disabled');
+      btn.href = gdriveUrl;
+      btn.innerHTML = '&#128229; Buka &amp; Unduh di Google Drive';
+    } else {
+      box.classList.add('empty');
+      btn.classList.add('disabled');
+      btn.href = '#';
+      btn.innerHTML = '&#128229; Link Dokumen Belum Diisi';
+    }
+  }
+
+  initUI();
+</script>
+</body>
+</html>
